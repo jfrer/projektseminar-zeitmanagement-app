@@ -1,0 +1,19 @@
+body{
+  background: linear-gradient(#005F9B,#50a5d2 50%, transparent 50%) no-repeat;
+  }
+.offcanvas {
+  background: linear-gradient(#005F9B 50%,#50a5d2 100%, transparent 0%) no-repeat;
+}
+.vertical-text {
+  writing-mode: vertical-lr;
+  rotate: 180deg;
+}
+.offcanvas {
+  bottom: initial;
+}
+.quadratic {
+  aspect-ratio: 1 / 1;
+}
+/*.bg-uni-blue {
+  background: rgba(228, 242, 248, 0.2);
+}*/
