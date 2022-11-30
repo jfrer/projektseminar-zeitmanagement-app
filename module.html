@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" 
+    crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--Navigation-->
+    <section id = "navigation">
+        <nav class = "navbar">
+            <div class = "container-fluid">
+                <button class= "btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#toggleOffCanvas">
+                    <img src="/img/icons8-menü-abgerundet-30.png" alt=""> <!--Verlinkung von icons8-->
+                </button>
+                <button type = "button" class = "btn">
+                    <h5 class = "text-white d-inline-block align-top">11. Nov</h5>
+                    <img src="/img/icons8-kalender-24.png" alt="">
+                </button>
+            </div>
+        </nav>
+        <div class = "offcanvas offcanvas-start w-50 p-2 rounded-end text-white" tabindex = "-1" id = "toggleOffCanvas">
+            <div class="offcanvas-header">
+                <button type = "button" class = "navbar-toggler text-reset" data-bs-dismiss = "offcanvas">
+                    <img src="/img/icons8-menü-abgerundet-30.png" alt="">
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="module.html" class="nav-link" role = "button"><h2 class="display-6">Module</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role="button"><h2 class="display-5">Tipps und Tricks</h2></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <section id ="mainContent">
+        <div class="card m-4 rounded-3 shadow" id="collapseContent">
+            <div class="collapse show" data-bs-parent="#collapseContent" id ="overview">
+                <div class="card-body">
+                    <div class="row mb-4">
+                        <h3 class="text-center">Module</h3>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <div class="card shadow">
+                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                    <h3 class="mt-1 mb-2">IKS</h3>
+                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                        <h3>4h</h3>
+                                        <p class="text-muted small">Diese Woche</p>
+                                    </button>
+                                    <p class="text-primary mt-2 h6">Klausur: 14.02.</p>
+                                    <p class="text-primary h6 mb-2">2 To-Do's</p>
+                                    <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card shadow">
+                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                    <h3 class="mt-1 mb-2">Java</h3>
+                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                        <h3>2h</h3>
+                                        <p class="text-muted small">Diese Woche</p>
+                                    </button>
+                                    <p class="text-primary mt-2 h6">Klausur: 18.02.</p>
+                                    <p class="text-primary h6 mb-2">3 To-Do's</p>
+                                    <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <div class="card shadow">
+                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                    <h3 class="mt-1 mb-2">MIW</h3>
+                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                        <h3>5h</h3>
+                                        <p class="text-muted small">Diese Woche</p>
+                                    </button>
+                                    <p class="text-primary mt-2 h6">Klausur: 01.03.</p>
+                                    <p class="text-primary h6 mb-2">1 To-Do</p>
+                                    <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="card shadow">
+                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                    <h3 class="mt-1 mb-2">MIS</h3>
+                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                        <h3>6h</h3>
+                                        <p class="text-muted small">Diese Woche</p>
+                                    </button>
+                                    <p class="text-primary mt-2 h6">Klausur: 24.02.</p>
+                                    <p class="text-primary h6 mb-2">2 To-Do's</p>
+                                    <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-12">
+                            <button class="btn btn-outline-primary rounded-pill btn-sm text-dark" data-bs-toggle="collapse" data-bs-target="#editModul">Modul hinzufügen</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="collapse" data-bs-parent="#collapseContent" id ="editModul">
+                <div class="card-body">
+                    <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#overview"></button>
+                    <h3 class="text-center mb-2">Modul hinzufügen</h3>
+                    <form action="" class="mx-2">
+                        <div class="form-floating mb-2">
+                            <input type="text" class="form-control" id="veranstaltungsnameInput" placeholder="Neue Veranstaltung">
+                            <label for="veranstaltungsnameInput" class="form-label">Veranstaltungsname</label>
+                        </div>
+                        <button class="btn btn-primary float-end mb-2" type="submit">Senden</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" 
+    crossorigin="anonymous"></script>
+</body>
+</html>

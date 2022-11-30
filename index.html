@@ -33,7 +33,7 @@
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
+                        <a href="index.html" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
@@ -45,7 +45,7 @@
                         <a href="#" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Module</h2></a>
+                        <a href="module.html" class="nav-link" role = "button"><h2 class="display-6">Module</h2></a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link" role="button"><h2 class="display-5">Tipps und Tricks</h2></a>
@@ -56,7 +56,7 @@
     </section>
     <!--Erinnerung-->
     <section id ="reminder">
-        <div class="card m-4 rounded-pill">
+        <div class="card m-4 rounded-pill shadow-sm">
             <div class="card-body">
                 <span class="text-danger">Erinnerung:</span> Noch 7 Tage bis zur IKS Klausur
             </div>
@@ -64,7 +64,7 @@
     </section>
     <!--Überblick Module-->
     <section id="overview">
-        <div class="card m-4 rounded-3">
+        <div class="card m-4 rounded-3 shadow">
             <div class="card-body">
                 <div class="btn-group">
                     <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button" autofocus = "true">Heute</button>
@@ -100,7 +100,7 @@
     </section>
     <!--Eisenhower Matrix-->
     <section id="matrix">
-        <div class="card m-4 rounded-3">
+        <div class="card m-4 rounded-3 shadow">
             <div class="card-body" id = "collapseMatrix">
                 <div id = "mainMatrix" class="collapse show" data-bs-parent="#collapseMatrix">
                     <div class="container text-center">
@@ -108,14 +108,15 @@
                             <h3>To-Do</h3>
                         </div>
                         <div class="row">
-                            <div class="col col-2">
-                                <span class="vertical-text align-baseline m-2">Wichtigkeit</span>
+                            <div class="col col-2 p-0">
+                                <img src="img/WichtigkeitArrow.svg" alt="" class="img-fluid h-100">
+                                <!--<span class="vertical-text align-baseline m-2">Wichtigkeit</span>-->
                             </div>
                             <div class="col col-5">
                                 <div class="row g-0 mb-4">
                                     <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
+                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
                                                 1
                                             </button>
                                         </div>
@@ -124,7 +125,7 @@
                                 <div class="row g-0">
                                     <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
+                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
                                                 2
                                             </button>
                                         </div>
@@ -135,7 +136,7 @@
                                 <div class="row g-0 mb-4">
                                     <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
+                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
                                                 3
                                             </button>
                                         </div>
@@ -144,7 +145,7 @@
                                 <div class="row g-0">
                                     <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
+                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
                                                 4
                                             </button>
                                         </div>
@@ -153,7 +154,11 @@
                             </div>
                         </div>
                         <div class="row">
-                            <span class="m-2">Dringlichkeit</span>
+                            <div class="col-2"></div>
+                                <div class="col-10 p-0">
+                                    <img src="img/DringlichkeitArrow.svg" alt="" class="img-fluid w-100">
+                            <!--<span class="m-2">Dringlichkeit</span>-->
+                                </div>
                         </div>
                     </div>
                 </div>
