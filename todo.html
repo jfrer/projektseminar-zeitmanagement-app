@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" 
+    crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!--Navigation-->
+    <section id = "navigation">
+        <nav class = "navbar">
+            <div class = "container-fluid">
+                <button class= "btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#toggleOffCanvas">
+                    <img src="/img/icons8-menü-abgerundet-30.png" alt=""> <!--Verlinkung von icons8-->
+                </button>
+                <button type = "button" class = "btn">
+                    <h5 class = "text-white d-inline-block align-top">11. Nov</h5>
+                    <img src="/img/icons8-kalender-24.png" alt="">
+                </button>
+            </div>
+        </nav>
+        <div class = "offcanvas offcanvas-start w-50 p-2 rounded-end text-white" tabindex = "-1" id = "toggleOffCanvas">
+            <div class="offcanvas-header">
+                <button type = "button" class = "navbar-toggler text-reset" data-bs-dismiss = "offcanvas">
+                    <img src="/img/icons8-menü-abgerundet-30.png" alt="">
+                </button>
+            </div>
+            <div class="offcanvas-body">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="todo.html" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="module.html" class="nav-link" role = "button"><h2 class="display-6">Module</h2></a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#" class="nav-link" role="button"><h2 class="display-5">Tipps und Tricks</h2></a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+    <!--Eisenhower Matrix vom Dashboard-->
+    <section id="matrix">
+        <div class="card m-4 rounded-3 shadow">
+            <div class="card-body" id = "collapseMatrix">
+                <div id = "mainMatrix" class="collapse show" data-bs-parent="#collapseMatrix">
+                    <div class="container text-center">
+                        <div class="row mb-2">
+                            <h3>To-Do</h3>
+                        </div>
+                        <div class="row mb-2">
+                            <div class="col col-2 p-0">
+                                <img src="img/WichtigkeitArrow.svg" alt="" class="img-fluid h-100">
+                                <!--<span class="vertical-text align-baseline m-2">Wichtigkeit</span>-->
+                            </div>
+                            <div class="col col-5">
+                                <div class="row g-0 mb-4">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                        <div class="card-body">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
+                                                1
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-0">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                        <div class="card-body">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
+                                                2
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col col-5">
+                                <div class="row g-0 mb-4">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                        <div class="card-body">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
+                                                3
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row g-0">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                        <div class="card-body">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
+                                                4
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-2"></div>
+                                <div class="col-10 p-0">
+                                    <img src="img/DringlichkeitArrow.svg" alt="" class="img-fluid w-100">
+                            <!--<span class="m-2">Dringlichkeit</span>-->
+                                </div>
+                        </div>
+                    </div>
+                </div>
+                <div id = "topLeftMatrix" class="collapse" data-bs-parent="#collapseMatrix">
+                    <div class="card bg-uni-lightblue">
+                        <div class="card-header">
+                            <h3 class="text-center d-inline-block">Aufschreiben</h3>
+                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Java Abgabe
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    MIW Fallstudie
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Klausuranmeldung
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id = "topRightMatrix" class="collapse" data-bs-parent="#collapseMatrix">
+                    <div class="card bg-uni-lightblue">
+                        <div class="card-header">
+                            <h3 class="text-center d-inline-block">Sofort erledigen</h3>
+                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Frontend designen
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    IKS lernen
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id = "bottomLeftMatrix" class="collapse" data-bs-parent="#collapseMatrix">
+                    <div class="card bg-uni-lightblue">
+                        <div class="card-header">
+                            <h3 class="text-center d-inline-block">Finger weg</h3>
+                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Dokumentation anfertigen
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Lorem ipsum dolor sit amet.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Lorem ipsum dolor sit amet.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id = "bottomRightMatrix" class="collapse" data-bs-parent="#collapseMatrix">
+                    <div class="card bg-uni-lightblue">
+                        <div class="card-header">
+                            <h3 class="text-center d-inline-block">Abgeben</h3>
+                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Backend
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Lorem ipsum dolor sit amet.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Lorem ipsum dolor sit amet.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="card rounded-pill shadow-sm">
+                                <div class="card-body">
+                                    Lorem ipsum dolor sit amet.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--Möglichkeit bei Drücken des Knopfes eine neue To-Do-Aufgabe hinzuzufügen-->
+    <section id="addToDo">
+        <div id="collapseToDo">
+            <div class="collapse show text-center" id="addButton" data-bs-parent="#collapseToDo">
+                <button type="button" class="btn bg-primary" data-bs-toggle="collapse" data-bs-target="#addForm">To-Do hinzufügen</button>
+            </div>
+            <div class="collapse" id="addForm" data-bs-parent="#collapseToDo">
+                <div class="card m-4 bg-uni-lightblue rounded-3 shadow">
+                    <div class="card-body">
+                       <button type="button" class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#addButton"></button>
+                       <h3 class="text-center mb-4">To-Do hinzufügen</h3>
+                       <form action="" class="px-3">
+                            <select name="veranstaltung" id="veranstaltungInput" class="form-select border-primary rounded-pill mb-4 shadow-sm">
+                                <option selected disabled value="">Modul wählen</option>
+                                <option value="1">IKS</option>
+                                <option value="2">MIS</option>
+                                <option value="3">Programmieren in Java</option>
+                            </select>
+                            <select name="wichtigkeit" id="wichtigkeitInput" class="form-select border-primary rounded-pill mb-4 shadow-sm">
+                                <option selected disabled value="">Wichtigkeit wählen</option>
+                                <option value="0">nicht wichtig</option>
+                                <option value="1">wichtig</option>
+                            </select>
+                            <select name="dringlichkeit" id="dringlichkeitInput" class="form-select border-primary rounded-pill mb-4 shadow-sm">
+                                <option selected disabled value="">Dringlichkeit wählen</option>
+                                <option value="0">nicht dringend</option>
+                                <option value="1">dringend</option>
+                            </select>
+                            <div class="form-floating mb-4">
+                                <input type="text" class="form-control border-primary rounded-pill shadow-sm" id="beschreibungInput" placeholder="Dies ist eine Beispielbeschreibung">
+                                <label for="beschreibungInput">Beschreibung</label>
+                            </div>
+                            <button class="btn btn-primary float-end" type="submit">Senden</button>
+                       </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" 
+    integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" 
+    crossorigin="anonymous"></script>
+</body>
+</html>

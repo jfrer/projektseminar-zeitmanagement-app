@@ -39,7 +39,7 @@
                         <a href="#" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
+                        <a href="todo.html" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
@@ -54,6 +54,7 @@
             </div>
         </div>
     </section>
+    <!--Modulübersicht (Darstellungsform für mehr als 4 Module fehlt (->im 4. Slot nebeneinander))-->
     <section id ="mainContent">
         <div class="card m-4 rounded-3 shadow" id="collapseContent">
             <div class="collapse show" data-bs-parent="#collapseContent" id ="overview">
@@ -64,28 +65,29 @@
                     <div class="row mb-4">
                         <div class="col-6">
                             <div class="card shadow">
-                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                <div class="card-body text-center bg-uni-lightblue">
                                     <h3 class="mt-1 mb-2">IKS</h3>
-                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                    <div class="card rounded-circle text-dark quadratic shadow-sm py-4">
                                         <h3>4h</h3>
                                         <p class="text-muted small">Diese Woche</p>
-                                    </button>
-                                    <p class="text-primary mt-2 h6">Klausur: 14.02.</p>
-                                    <p class="text-primary h6 mb-2">2 To-Do's</p>
+                                    </div>
+                                    <p class="text-uni-darkblue mt-2 h6">Klausur: 14.02.</p>
+                                    <p class="text-uni-darkblue h6 mb-2">2 To-Do's</p>
                                     <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
+                                    <!--Fenster um Modul zu bearbeiten fehlt jeweils-->
                                 </div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="card shadow">
-                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                <div class="card-body text-center bg-uni-lightblue">
                                     <h3 class="mt-1 mb-2">Java</h3>
-                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                    <div class="card rounded-circle text-dark quadratic shadow-sm py-4">
                                         <h3>2h</h3>
                                         <p class="text-muted small">Diese Woche</p>
-                                    </button>
-                                    <p class="text-primary mt-2 h6">Klausur: 18.02.</p>
-                                    <p class="text-primary h6 mb-2">3 To-Do's</p>
+                                    </div>
+                                    <p class="text-uni-darkblue mt-2 h6">Klausur: 18.02.</p>
+                                    <p class="text-uni-darkblue h6 mb-2">3 To-Do's</p>
                                     <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
                                 </div>
                             </div>
@@ -94,28 +96,28 @@
                     <div class="row mb-4">
                         <div class="col-6">
                             <div class="card shadow">
-                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                <div class="card-body text-center bg-uni-lightblue">
                                     <h3 class="mt-1 mb-2">MIW</h3>
-                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                    <div class="card rounded-circle text-dark quadratic shadow-sm py-4">
                                         <h3>5h</h3>
                                         <p class="text-muted small">Diese Woche</p>
-                                    </button>
-                                    <p class="text-primary mt-2 h6">Klausur: 01.03.</p>
-                                    <p class="text-primary h6 mb-2">1 To-Do</p>
+                                    </div>
+                                    <p class="text-uni-darkblue mt-2 h6">Klausur: 01.03.</p>
+                                    <p class="text-uni-darkblue h6 mb-2">1 To-Do</p>
                                     <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
                                 </div>
                             </div>
                         </div>
                         <div class="col-6">
                             <div class="card shadow">
-                                <div class="card-body text-center bg-primary bg-opacity-10">
+                                <div class="card-body text-center bg-uni-lightblue">
                                     <h3 class="mt-1 mb-2">MIS</h3>
-                                    <button class="btn rounded-circle btn-outline-primary text-dark quadratic shadow-sm">
+                                    <div class="card rounded-circle text-dark quadratic shadow-sm py-4">
                                         <h3>6h</h3>
                                         <p class="text-muted small">Diese Woche</p>
-                                    </button>
-                                    <p class="text-primary mt-2 h6">Klausur: 24.02.</p>
-                                    <p class="text-primary h6 mb-2">2 To-Do's</p>
+                                    </div>
+                                    <p class="text-uni-darkblue mt-2 h6">Klausur: 24.02.</p>
+                                    <p class="text-uni-darkblue h6 mb-2">2 To-Do's</p>
                                     <button class="btn float-end"><img src="img/icons8-edit-24.png" alt=""></button>
                                 </div>
                             </div>
@@ -128,17 +130,35 @@
                     </div>
                 </div>
             </div>
+            <!--Module anlegen-->
             <div class="collapse" data-bs-parent="#collapseContent" id ="editModul">
-                <div class="card-body">
-                    <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#overview"></button>
-                    <h3 class="text-center mb-2">Modul hinzufügen</h3>
-                    <form action="" class="mx-2">
-                        <div class="form-floating mb-2">
-                            <input type="text" class="form-control" id="veranstaltungsnameInput" placeholder="Neue Veranstaltung">
-                            <label for="veranstaltungsnameInput" class="form-label">Veranstaltungsname</label>
-                        </div>
-                        <button class="btn btn-primary float-end mb-2" type="submit">Senden</button>
-                    </form>
+                <div class="card bg-uni-lightblue">
+                    <div class="card-body p-4">
+                        <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#overview"></button>
+                        <h3 class="text-center mb-4">Modul hinzufügen</h3>
+                        <!--Form-->
+                        <form action="" class="mx-3">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control border-primary rounded-pill shadow-sm" id="veranstaltungsnameInput" placeholder="Neue Veranstaltung">
+                                <label for="veranstaltungsnameInput" class="form-label">Veranstaltungsname</label>
+                            </div>
+                            <select name="veranstaltungsart" id="veranstaltungsartInput" class="form-select rounded-pill border-primary shadow-sm mb-3 py-3">
+                                <option selected disabled value="">
+                                    Veranstaltungsart auswählen
+                                </option>
+                                <option value="1">Vorlesung</option>
+                                <option value="2">Tutorium</option>
+                                <option value="3">Seminar</option>
+                                <option value="4">Sonstiges</option>
+                            </select>
+                            <!--Hier fehlt noch eine Auswahl für allgemeine Termine (mit Button um weiteren Termin hinzuzufügen?)-->
+                            <div class="mb-3">
+                                <label for="prüfungsterminInput" class="form-label"><strong>Prüfungstermin</strong></label>
+                                <input type="date" class="form-control border-primary rounded-pill shadow-sm py-3" id="prüfungsterminInput">
+                            </div>
+                            <button class="btn btn-primary float-end" type="submit">Senden</button>
+                        </form>
+                    </div>
                 </div>
             </div>
         </div>

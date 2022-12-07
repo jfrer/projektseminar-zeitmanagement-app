@@ -39,7 +39,7 @@
                         <a href="#" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
+                        <a href="todo.html" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
@@ -66,33 +66,87 @@
     <section id="overview">
         <div class="card m-4 rounded-3 shadow">
             <div class="card-body">
-                <div class="btn-group">
-                    <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button" autofocus = "true">Heute</button>
-                    <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
-                    <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
-                </div>
                 <div id="daySelection">
                     <div id="today" class="collapse show" data-bs-parent="#daySelection">
-                        <ul class="list-group mt-2 w-75 p-1">
-                            <li class="list-group-item border-start border-5 border-primary bg-primary bg-opacity-10">
-                                <h5>Java Vorlesung</h5>
-                                <small class="text-muted">08:00-10:00 Uhr</small>
-                            </li>
-                            <li class="list-group-item border-start border-5 border-primary bg-primary bg-opacity-10">
-                                <h5>IKS Übung</h5>
-                                <small class="text-muted">12:00-14:00 Uhr</small>
-                            </li>
-                            <li class="list-group-item border-start border-5 border-primary bg-primary bg-opacity-10">
-                                <h5>Marketing Tutorium</h5>
-                                <small class="text-muted">16:00-18:00 Uhr</small>
-                            </li>
-                        </ul>
+                        <div class="btn-toolbar">
+                            <button class="btn btn-outline-secondary mx-2 active" type="button">Heute</button>
+                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
+                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
+                        </div>
+                        <div class="row">
+                            <div class="mt-2 col-auto p-1">
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="m-0 p-0">Java Vorlesung</h5>
+                                        <small class="text-muted m-0 p-0">08:00-10:00 Uhr</small>
+                                    </div>
+                                </div>
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="p-0 m-0">IKS Übung</h5>
+                                        <small class="text-muted m-0 p-0">12:00-14:00 Uhr</small>
+                                    </div>
+                                </div>
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-1 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="m-0 p-0">Marketing Tutorium</h5>
+                                        <small class="text-muted m-0 p-0">16:00-18:00 Uhr</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div id="tomorrow" class="collapse" data-bs-parent="#daySelection">
-                        Morgen
+                        <div class="btn-toolbar">
+                            <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button">Heute</button>
+                            <button class="btn btn-outline-secondary me-2 active" type="button">Morgen</button>
+                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
+                        </div>
+                        <div class="row">
+                            <div class="mt-2 col-auto p-1">
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="m-0 p-0">Projektseminar</h5>
+                                        <small class="text-muted m-0 p-0">10:00-12:00 Uhr</small>
+                                    </div>
+                                </div>
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="p-0 m-0">IKS Vorlesung</h5>
+                                        <small class="text-muted m-0 p-0">12:00-14:00 Uhr</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div id="dayAfterTomorrow" class="collapse" data-bs-parent="#daySelection">
-                        übermorgen
+                        <div class="btn-toolbar">
+                            <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button">Heute</button>
+                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
+                            <button class="btn btn-outline-secondary me-2 active" type="button">Übermorgen</button>
+                        </div>
+                        <div class="row">
+                            <div class="mt-2 col-auto p-1">
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="m-0 p-0">Informatik Vorlesung</h5>
+                                        <small class="text-muted m-0 p-0">08:00-10:00 Uhr</small>
+                                    </div>
+                                </div>
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="p-0 m-0">Informatik Übung</h5>
+                                        <small class="text-muted m-0 p-0">12:00-14:00 Uhr</small>
+                                    </div>
+                                </div>
+                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-1 py-1 shadow-sm">
+                                    <div class="vertical-line-darkblue ps-2">
+                                        <h5 class="m-0 p-0">Marketing Vorlesung</h5>
+                                        <small class="text-muted m-0 p-0">16:00-18:00 Uhr</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -107,25 +161,25 @@
                         <div class="row mb-2">
                             <h3>To-Do</h3>
                         </div>
-                        <div class="row">
+                        <div class="row mb-2">
                             <div class="col col-2 p-0">
                                 <img src="img/WichtigkeitArrow.svg" alt="" class="img-fluid h-100">
                                 <!--<span class="vertical-text align-baseline m-2">Wichtigkeit</span>-->
                             </div>
                             <div class="col col-5">
                                 <div class="row g-0 mb-4">
-                                    <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
                                                 1
                                             </button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row g-0">
-                                    <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
                                                 2
                                             </button>
                                         </div>
@@ -134,18 +188,18 @@
                             </div>
                             <div class="col col-5">
                                 <div class="row g-0 mb-4">
-                                    <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
                                                 3
                                             </button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row g-0">
-                                    <div class="card rounded-3 bg-primary bg-opacity-10 quadratic border-light">
+                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
                                         <div class="card-body">
-                                            <button type="button" class="btn btn-outline-secondary rounded-circle quadratic" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
+                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
                                                 4
                                             </button>
                                         </div>
@@ -163,27 +217,27 @@
                     </div>
                 </div>
                 <div id = "topLeftMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-primary bg-opacity-10">
+                    <div class="card bg-uni-lightblue">
                         <div class="card-header">
                             <h3 class="text-center d-inline-block">Aufschreiben</h3>
                             <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Java Abgabe
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     MIW Fallstudie
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Klausuranmeldung
                                 </div>
@@ -192,20 +246,20 @@
                     </div>
                 </div>
                 <div id = "topRightMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-primary bg-opacity-10">
+                    <div class="card bg-uni-lightblue">
                         <div class="card-header">
                             <h3 class="text-center d-inline-block">Sofort erledigen</h3>
                             <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Frontend designen
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     IKS lernen
                                 </div>
@@ -214,27 +268,27 @@
                     </div>
                 </div>
                 <div id = "bottomLeftMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-primary bg-opacity-10">
+                    <div class="card bg-uni-lightblue">
                         <div class="card-header">
                             <h3 class="text-center d-inline-block">Finger weg</h3>
                             <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Dokumentation anfertigen
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Lorem ipsum dolor sit amet.
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Lorem ipsum dolor sit amet.
                                 </div>
@@ -243,34 +297,34 @@
                     </div>
                 </div>
                 <div id = "bottomRightMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-primary bg-opacity-10">
+                    <div class="card bg-uni-lightblue">
                         <div class="card-header">
                             <h3 class="text-center d-inline-block">Abgeben</h3>
                             <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Backend
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Lorem ipsum dolor sit amet.
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Lorem ipsum dolor sit amet.
                                 </div>
                             </div>
                         </div>
                         <div class="card-body">
-                            <div class="card rounded-pill">
+                            <div class="card rounded-pill shadow-sm">
                                 <div class="card-body">
                                     Lorem ipsum dolor sit amet.
                                 </div>

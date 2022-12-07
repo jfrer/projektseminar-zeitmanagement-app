@@ -3,17 +3,23 @@ body{
   }
 .offcanvas {
   background: linear-gradient(#005F9B 50%,#50a5d2 100%, transparent 0%) no-repeat;
-}
-.vertical-text {
-  writing-mode: vertical-lr;
-  rotate: 180deg;
-}
-.offcanvas {
   bottom: initial;
 }
+/*.vertical-text {
+  writing-mode: vertical-lr;
+  rotate: 180deg;
+}*/
 .quadratic {
   aspect-ratio: 1 / 1;
 }
-/*.bg-uni-blue {
-  background: rgba(228, 242, 248, 0.2);
-}*/
+.bg-uni-lightblue {
+  background: rgba(228, 242, 248, 1.0);
+}
+.text-uni-darkblue {
+  color: #005F9B;
+}
+.vertical-line-darkblue {
+  border-left: thick;
+  border-left-style: solid;
+  border-left-color: #005F9B;
+}
