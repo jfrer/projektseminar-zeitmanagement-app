@@ -1,3 +1,4 @@
+/*in style.css integriert*/
 body{
   background: linear-gradient(#005F9B,#50a5d2 50%, transparent 50%) no-repeat;
   }
@@ -15,7 +16,8 @@ body{
 .quadratic {
   aspect-ratio: 1 / 1;
 }
-.wilkommen {
+/*css für login*/
+.willkommen {
   margin: 80px 50px;
   font-size: 22px;
   color: white;
@@ -27,12 +29,12 @@ body{
   height: auto;
 }
 
-h2 {
+.login-h2 {
   font-size: 30px;
 
 }
 
-h3 {
+.login-h3 {
   font-size: 30px;
   margin: 15px;
 }
@@ -45,11 +47,11 @@ h3 {
     align-items: center;
 }
 
-.card {
+/*.card {
   border-radius: 1rem;
-}
+}ersetzt durch rounded-4 (= 1rem)*/
 
-input {
+.login-input {
   margin-top: 20px;
   color: #50a5d2;
   border-color: #50a5d2;
@@ -58,7 +60,7 @@ input {
 }
 
 
-.button {
+.login-button {
   background-color: #005F9B;
   color: white;
   margin: 30px;

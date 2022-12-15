@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Template</title>
+    <title>Login</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" 
     crossorigin="anonymous">
@@ -12,22 +12,22 @@
 </head>
 <body>
    
-    <section id = "Wilkommen" class="wilkommen">
-        <h2>Wilkommen</h2> 
+    <section id = "Willkommen" class="willkommen">
+        <h2 class="login-h2">Willkommen</h2> 
         <p>Bei dem Zeitmanagement Tool der Universität Göttingen</p>
     
     </section>
 
     <section id="login">
-        <div class="card m-4 shadow">
+        <div class="card rounded-4 m-4 shadow">
             <div class="card-body login">
-                <img class="picture" src="unilogo.png"/>
-                <h3>Anmelden</h3>
-                <input type="text" id="email" name="email" value="" placeholder="E-mail" required="required"
+                <img class="picture" src="img/unilogo.png"/>
+                <h3 class="login-h3">Anmelden</h3>
+                <input class="login-input" type="text" id="email" name="email" value="" placeholder="E-mail" required="required"
                 autofocus="autofocus"/>
-                <input type="text" id="sasswort" name="Passwort" value="" placeholder="Passwort" required="required"
+                <input class="login-input" type="text" id="passwort" name="Passwort" value="" placeholder="Passwort" required="required"
                 autofocus="autofocus"/>
-                <button class="button">Login</button>
+                <button class="login-button">Login</button>
             </div>
         </div>
 

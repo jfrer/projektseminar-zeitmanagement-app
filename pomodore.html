@@ -5,11 +5,11 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
+    <title>Pomodoro</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" 
     crossorigin="anonymous">
-    <link rel="Stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
 
 </head>
 
@@ -35,19 +35,19 @@
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
+                        <a href="index.html" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
+                        <a href="Kalender.html" class="nav-link" role = "button"><h2 class="display-6">Zeitplan</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
+                        <a href="todo.html" class="nav-link" role = "button"><h2 class="display-6">To-Do</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
+                        <a href="pomodore.html" class="nav-link" role = "button"><h2 class="display-6">Pomodoro</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role = "button"><h2 class="display-6">Module</h2></a>
+                        <a href="module.html" class="nav-link" role = "button"><h2 class="display-6">Module</h2></a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link" role="button"><h2 class="display-5">Tipps und Tricks</h2></a>
@@ -57,18 +57,18 @@
         </div>
     </section>
 
-    <section class= "">
+    <section id="pomodoroButton">
             <div class="">
-                <div class="col bg-white shadow bordercolor container-fluid" style="width: 75%" >
-                    <div class="col margin-top1 text-center" ><strong>Pomodore</strong></div>
+                <div class="card bg-white shadow bordercolor container-fluid w-75">
+                <h3 class="margin-top1 text-center">Pomodoro</h3>
                     <select class="form-select margin-top1" aria-label="Default select example">
                         <option selected>Modul wählen</option>
                         <option value="1">IKS</option>
                         <option value="2">Jahresabschluss</option>
                         <option value="3">Makro</option>
                     </select>
-                    <div class="test col bg-info margin-top1 rounded-circle text-center quadratic container-fluid shadow">25 min
-                        
+                    <div class="col bg-uni-lightblue margin-top1 rounded-circle text-center quadratic container-fluid shadow">
+                        <h3>25 min</h3>
                     </div>
                     <div class="text-center">
                         <button type="button" class=" btn btn-primary margin-top1 margin-bot">Start</button>
@@ -85,7 +85,9 @@
         <div class="center margin-top2 timer">
             <button onclick="startTimer(1)">Start</button>
         </div> -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" 
+        integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" 
+        crossorigin="anonymous"></script>
 </body>
 
 </html>
