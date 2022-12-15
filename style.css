@@ -105,15 +105,6 @@ body{
   border-radius: 1rem;
 }ersetzt durch rounded-4 (= 1rem)*/
 
-.login-input {
-  margin-top: 20px;
-  color: #50a5d2;
-  border-color: #50a5d2;
-  border-radius: 7px;
-  border: 2px solid;
-}
-
-
 .login-button {
   background-color: #005F9B;
   color: white;
@@ -122,3 +113,15 @@ body{
   border: none;
   padding: 5px 8px;
 }
+
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.login-input {
+  border: 2px solid #50a5d2;
+  margin-top: 20px;
+  border-radius: 7px;
+}
+
