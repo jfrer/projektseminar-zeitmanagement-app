@@ -23,3 +23,14 @@ body{
   border-left-style: solid;
   border-left-color: #005F9B;
 }
+.btn-primary, .btn-primary:hover, .btn-primary:active, .btn-primary:visited {
+  background-color: #005F9B;
+  border-color: #005F9B;
+}
+.btn-outline-primary, .btn-outline-primary:hover, .btn-outline-primary:active, .btn-outline-primary:visited {
+  border-color: #005F9B;
+  color: #005F9B;
+}
+.border-primary {
+  border-color:#005F9B !important;
+}
