@@ -139,23 +139,57 @@
                         <!--Form-->
                         <form action="" class="mx-3">
                             <div class="form-floating mb-3">
-                                <input type="text" class="form-control border-primary rounded-pill shadow-sm" id="veranstaltungsnameInput" placeholder="Neue Veranstaltung">
+                                <input type="text" class="form-control border-primary rounded-pill shadow-sm" id="veranstaltungsnameInput" name="veranstaltungsname" placeholder="Neue Veranstaltung">
                                 <label for="veranstaltungsnameInput" class="form-label">Veranstaltungsname</label>
                             </div>
-                            <select name="veranstaltungsart" id="veranstaltungsartInput" class="form-select rounded-pill border-primary shadow-sm mb-3 py-3">
+                            <h4 class="my-3">Termine hinzufügen</h4>
+                            <div class="mb-3">
+                                <label for="dateInput" class="form-label px-2"><strong>Datum</strong></label>
+                                <input type="date" class="form-control border-primary rounded-pill shadow-sm p-2" id="dateInput" name="datum">
+                            </div>
+                            <!--Uhrzeit-->
+                            <div class="mb-3">
+                                <label for="fromTimeInput" class="form-label px-2"><strong>von</strong></label>
+                                <input type="time" class="form-control border-primary rounded-pill shadow-sm p-2" id="fromTimeInput" name="vonUhrzeit">
+                            </div>
+                            <div class="mb-3">
+                                <label for="toTimeInput" class="form-label px-2"><strong>bis</strong></label>
+                                <input type="time" class="form-control border-primary rounded-pill shadow-sm p-2" id="toTimeInput" name="bisUhrzeit">
+                            </div>
+                            <!--Checkboxen nie, wöchentlich, alle 2 Wochen, monatlich, jährlich-->
+                            <h5 class="my-3">Wiederholung</h5>
+                            <div class="form-check form-check-inline" type="radio">
+                                <input class="form-check-input" type="radio" name="repeatDateCheck" id="never" value="1" checked>
+                                <label class="form-check-label" for="never">nie</label>
+                            </div>
+                            <div class="form-check form-check-inline" type="radio">
+                                <input class="form-check-input" type="radio" name="repeatDateCheck" id="weekly" value="2">
+                                <label class="form-check-label" for="weekly">wöchentlich</label>
+                            </div>
+                            <div class="form-check form-check-inline" type="radio">
+                                <input class="form-check-input" type="radio" name="repeatDateCheck" id="every2weeks" value="3">
+                                <label class="form-check-label" for="every2weeks">alle 2 Wochen</label>
+                            </div>
+                            <div class="form-check form-check-inline" type="radio">
+                                <input class="form-check-input" type="radio" name="repeatDateCheck" id="monthly" value="4">
+                                <label class="form-check-label" for="monthly">monatlich</label>
+                            </div>
+                            <div class="form-check form-check-inline mb-3" type="radio">
+                                <input class="form-check-input" type="radio" name="repeatDateCheck" id="yearly" value="5">
+                                <label class="form-check-label" for="yearly">jährlich</label>
+                            </div>
+                            <!--Auswahl Terminart-->
+                            <select name="terminTyp" id="terminartInput" class="form-select rounded-pill border-primary shadow-sm mb-4 p-2">
                                 <option selected disabled value="">
-                                    Veranstaltungsart auswählen
+                                    Termintyp auswählen
                                 </option>
                                 <option value="1">Vorlesung</option>
                                 <option value="2">Tutorium</option>
                                 <option value="3">Seminar</option>
-                                <option value="4">Sonstiges</option>
+                                <option value="4">Prüfung</option>
+                                <option value="5">Sonstiges</option>
                             </select>
-                            <!--Hier fehlt noch eine Auswahl für allgemeine Termine (mit Button um weiteren Termin hinzuzufügen?)-->
-                            <div class="mb-3">
-                                <label for="prüfungsterminInput" class="form-label"><strong>Prüfungstermin</strong></label>
-                                <input type="date" class="form-control border-primary rounded-pill shadow-sm py-3" id="prüfungsterminInput">
-                            </div>
+                            <button class="btn btn-primary">weiterer Termin</button>
                             <button class="btn btn-primary float-end" type="submit">Senden</button>
                         </form>
                     </div>
