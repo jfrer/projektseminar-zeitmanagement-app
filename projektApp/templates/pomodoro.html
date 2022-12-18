@@ -1,0 +1,32 @@
+{% extends "base.html"%}
+{% block title%}Pomodoro{% endblock%}
+{% block content%}
+    <section id="pomodoroButton">
+            <div class="">
+                <div class="card bg-white shadow bordercolor container-fluid w-75">
+                <h3 class="margin-top1 text-center">Pomodoro</h3>
+                    <select class="form-select margin-top1" aria-label="Default select example">
+                        <option selected>Modul wählen</option>
+                        <option value="1">IKS</option>
+                        <option value="2">Jahresabschluss</option>
+                        <option value="3">Makro</option>
+                    </select>
+                    <div class="col bg-uni-lightblue margin-top1 rounded-circle text-center quadratic container-fluid shadow">
+                        <h3>25 min</h3>
+                    </div>
+                    <div class="text-center">
+                        <button type="button" class=" btn btn-primary margin-top1 margin-bot">Start</button>
+                    </div>
+                    
+                </div>
+            </div>
+    </section>
+    
+        
+       <!--  <div class="center margin-top1 timer" id="timer">25 : 00</div>
+
+
+        <div class="center margin-top2 timer">
+            <button onclick="startTimer(1)">Start</button>
+        </div> -->
+{% endblock %}
