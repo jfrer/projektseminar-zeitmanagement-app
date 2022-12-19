@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}Kalender{% endblock %}
+{% block content%}
+   	<section id="calendarContent">
+        <select class="form-select form-select-lg mb-3" aria-label=".form-select-lg example" style="width: 25%">
+            <option selected>Jahr</option>
+            <option value="1">2022</option>
+            <option value="2">2023</option>
+            <option value="3">2024</option>
+          </select>
+
+
+
+        <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th scope="col" style="width: 15%">
+                    <select class="form-select form-select-sm" aria-label=".form-select-sm example" style="width: 80%">
+                        <option selected>Monat</option>
+                        <option value="1">Januar</option>
+                        <option value="2">Februar</option>
+                        <option value="3">März</option>
+                        <option value="4">April</option>
+                        <option value="5">Mai</option>
+                        <option value="6">Juni</option> <option value="1">Januar</option>
+                        <option value="7">Juli</option>
+                        <option value="8">August</option> <option value="1">Januar</option>
+                        <option value="9">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Dezember</option>
+
+                      </select>
+                </th>
+                <th scope="col">Mo</th>
+                <th scope="col">Di</th>
+                <th scope="col">Mi</th>
+                <th scope="col">Do</th>
+                <th scope="col">Fr</th>
+                <th scope="col">Sa</th>
+                <th scope="col">So</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="table-success">
+                <th scope="row ">Woche 1</th>
+                <td>1</td>
+                <td>2</td>
+                <td>3</td>
+                <td>4</td>
+                <td>5</td>
+                <td>6</td>
+                <td>7</td>
+
+              </tr>
+
+              <tr class="table-success">
+                <th scope="row " >Woche 2</th>
+                <td>8</td>
+                <td>9</td>
+                <td>10</td>
+                <td>11</td>
+                <td>12</td>
+                <td>13</td>
+                <td>14</td>
+
+              </tr>
+              <tr class="table-success">
+                <th scope="row">Woche 3</th>
+                <td>15</td>
+                <td>16</td>
+                <td>17</td>
+                <td>18</td>
+                <td>19</td>
+                <td>20</td>
+                <td>21</td>
+
+              </tr>
+              <tr class="table-success">
+                <th scope="row" >Woche 4</th>
+                <td>22</td>
+                <td>23</td>
+                <td>24</td>
+                <td>25</td>
+                <td>26</td>
+                <td>27</td>
+                <td>28</td>
+                </tr>
+                <tr class="table-success">
+                    <th scope="row">Woche 5</th>
+                    <td class="table-success">29</td>
+                    <td class="table-success">30</td>
+                    <td class="table-success">31</td>
+                    <td class="table-secondary">1</td>
+                    <td class="table-secondary">2</td>
+                    <td class="table-secondary">3</td>
+                    <td class="table-secondary">4</td>
+                
+                  </tr>
+              
+            </tbody>
+        </table>
+    </section>
+{% endblock %}
