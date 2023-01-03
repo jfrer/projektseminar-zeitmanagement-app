@@ -14,6 +14,5 @@ def toDo():
 @views.route('/pomodoro')
 def pomodoro():
     return render_template("pomodoro.html")
-@views.route('/module')
-def module():
-    return render_template("module.html")
+
+

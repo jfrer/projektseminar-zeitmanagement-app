@@ -1,0 +1,26 @@
+{% extends "base.html"%}
+{% block title%}Modul hinzufügen{% endblock%}
+
+{% block content %}
+<!--Module anlegen-->
+<div class="card m-4 rounded-4 bg-uni-lightblue shadow">
+    <div class="card-body p-4">
+
+            <a class="btn btn-close float-end" href={{url_for('courses.module')}}></a>
+            <h3 class="text-center mb-4">Modul hinzufügen</h3>
+        
+            <form method="POST" class="mx-3">
+
+            {{ form.hidden_tag() }}
+
+            <div class="form-floating mb-3">
+                {{ form.veranstaltungsname(class="form-control border-primary rounded-pill shadow-sm", placeholder="Veranstaltungsname") }}
+                {{ form.veranstaltungsname.label(class="form-label px-2") }}
+            </div>
+
+            {{ form.submit_termin(class="btn btn-primary") }}
+            {{ form.submit_all(class="btn btn-primary float-end") }}
+        </form>
+    </div>
+</div>
+{% endblock %}
