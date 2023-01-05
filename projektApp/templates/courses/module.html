@@ -11,23 +11,27 @@
                 {% for veranstaltung in veranstaltungen %}
                     {% if loop.index0 is divisibleby 2 %}<div class="row mb-4">{% endif %}
                     <div class="col-6">
-                        <div class="card shadow">
+                        <div class="card h-100 shadow">
                             <div class="card-body text-center bg-uni-lightblue">
                                 <h3 class="mt-1 mb-2">{{veranstaltung.veranstaltungsname}}</h3>
                                 <div class="card rounded-circle text-dark quadratic shadow-sm py-4 mb-2">
-                                    <h3>{{veranstaltung.gelernte_Zeit}}h</h3>
+                                    <h3>{{veranstaltung.gelernte_Zeit}}h</h3> {# benötigt Filter #}
                                     <p class="text-muted small">Diese Woche</p>
                                 </div>
                                 {% if veranstaltung.termine %}
                                 {# Wählt alle Prüfungstermine (typ == 4) aus sortiert sie und formatiert ausgegebene Daten mit Customfilter date_format #}
-                                    {% set pruefungstermine = veranstaltung.termine | selectattr('typ', 'equalto', 4) | map(attribute='datum') | list | sort | map('date_format') | list %}
+                                    {% with pruefungstermine = veranstaltung.termine | selectattr('typ', 'equalto', 4) | map(attribute='datum') | list | sort | map('date_format') | list %}
                                     {%if pruefungstermine %}
-                                        <p class="text-uni-darkblue h6">Klausur: {% for p in pruefungstermine %}{% if loop.first%}{{ p }}{% else %}, {{ p }}{% endif %}{% endfor %}</p>
+                                        <p class="text-uni-darkblue h6">Klausur: 
+                                        {% for p in pruefungstermine -%}
+                                        {%- if loop.first %}{{ p }}{%- else -%}, {{ p }}{% endif %}
+                                        {%- endfor %}
+                                        </p>
                                     {% endif %}
+                                    {% endwith %}
                                 {% endif %}
                                 <p class="text-uni-darkblue h6 mb-2">XX To-Do's</p>
                                 <a class="btn float-end" href= {{ url_for('courses.modul_bearbeiten', veranstaltungsid = veranstaltung.id )}}><img src={{ url_for('static', filename="img/icons8-edit-24.png")}} alt=""></a>
-                                <!--Fenster um Modul zu bearbeiten fehlt jeweils-->
                             </div>
                         </div>
                     </div>
