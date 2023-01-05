@@ -8,7 +8,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-Zenh87qX5JnK2Jl0vWa8Ck2rdkQ2Bzep5IDxbcnCeuOxjzrPF/et3URy9Bv1WTRi" 
     crossorigin="anonymous">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href={{ url_for('static', filename ='css/login.css')}}>
 </head>
 <body>
    
@@ -23,13 +23,14 @@
             <div class="card-body login">
                 <img class="picture" src="static/img/unilogo.png"/>
                 <h3 class="login-h3">Anmelden</h3>
-                <form class="form" action="index.html">
+                <form class="form"  method="POST">
                     <input class="login-input" type="text" id="email" name="email" value="" placeholder="E-mail" required="required"
                     autofocus="autofocus"/>
                     <input class="login-input" type="text" id="passwort" name="Passwort" value="" placeholder="Passwort" required="required"
                     autofocus="autofocus"/>
                     <button type="submit" class="login-button">Login</button>
                 </form>
+                <a href="/signup" class="grey">Keinen Account? Hier registrieren</a>
             </div>
         </div>
 

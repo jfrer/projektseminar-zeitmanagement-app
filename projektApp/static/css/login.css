@@ -69,3 +69,15 @@ body{
   padding: 5px 8px;
 }
 
+.form {
+  display: flex;
+  flex-direction: column;
+}
+
+.grey {
+  color: gray;
+}
+
+.margin {
+  margin-top: 200px;
+}
