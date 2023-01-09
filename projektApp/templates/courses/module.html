@@ -30,7 +30,7 @@
                                     {% endif %}
                                     {% endwith %}
                                 {% endif %}
-                                <p class="text-uni-darkblue h6 mb-2">XX To-Do's</p>
+                                <p class="text-uni-darkblue h6 mb-2">{{ veranstaltung.todos | length }} To-Do's</p>
                                 <a class="btn float-end" href= {{ url_for('courses.modul_bearbeiten', veranstaltungsid = veranstaltung.id )}}><img src={{ url_for('static', filename="img/icons8-edit-24.png")}} alt=""></a>
                             </div>
                         </div>

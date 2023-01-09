@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}To-Do bearbeiten{% endblock %}
+
+{% block content %}
+
+<div class="card m-4 bg-uni-lightblue rounded-4 shadow">
+    <div class="card-body">
+        <a href={{url_for('views.toDo')}} class="btn btn-close float-end"></a>
+        <h3 class="text-center mb-4">To-Do bearbeiten</h3>
+        <form method="POST" class="px-3">
+            {{ form.hidden_tag() }}
+            <div class="mb-4">
+                <strong>{{ form.veranstaltungs_id.label(class="px-2 mb-2") }}</strong>
+                {{ form.veranstaltungs_id(class="form-select rounded-pill border-primary shadow-sm p-2") }}
+            </div>
+            <div class="mb-4">
+                <strong>{{ form.wichtigkeit.label(class="px-2 mb-2")}}</strong>
+                {{ form.wichtigkeit(class="form-select rounded-pill border-primary shadow-sm p-2")}}
+            </div>
+            <div class="mb-4">
+                <strong>{{ form.dringlichkeit.label(class="px-2 mb-2")}}</strong>
+                {{ form.dringlichkeit(class="form-select rounded-pill border-primary shadow-sm p-2")}}
+            </div>
+            <div class="mb-4">
+                <strong>{{ form.bezeichnung.label(class="form-label px-2")}}</strong>
+                {{ form.bezeichnung(class="form-control border-primary rounded-pill shadow-sm")}}
+            </div>
+            <div class="mb-4">
+                <strong>{{ form.deadline.label(class="form-label px-2")}}</strong>
+                {{ form.deadline(class="form-control border-primary rounded-pill shadow-sm")}}
+            </div>
+            <a href={{url_for('views.todo_loeschen', todoid=todo.id)}} class="btn">
+                <div class="row">
+                    <div class="col p-0">
+                        <img src={{url_for('static', filename="img/icons8-häkchen-ja-32.png")}} alt="">
+                    </div>
+                    <div class="col p-0 ps-1 align-self-center">Erledigt</div>
+                </div>
+            </a>
+            {{ form.submit_todo(class="btn btn-primary float-end") }}
+       </form> 
+    </div>
+</div>
+{% endblock %}

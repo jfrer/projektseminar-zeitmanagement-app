@@ -9,3 +9,97 @@
     {% endif %}
     </div>
 {% endmacro %}
+
+{% macro render_matrix(todo_dict) %}
+<div class="card m-4 rounded-4 shadow">
+    <div class="card-body" id = "collapseMatrix">
+        <div id = "mainMatrix" class="collapse show" data-bs-parent="#collapseMatrix">
+            <div class="container text-center">
+                <div class="row mb-2">
+                    <h3>To-Do</h3>
+                </div>
+                <div class="row mb-2">
+                    <div class="col col-2 p-0">
+                        <img src={{ url_for('static', filename = 'img/WichtigkeitArrow.svg') }} alt="" class="img-fluid h-100">
+                    </div>
+                    <div class="col col-5">
+                        <div class="row g-0 mb-4">
+                            <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
+                                        {# Anzahl oben links#}
+                                        {{ todo_dict[(True, False)] | length}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-0">
+                            <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
+                                        {# Anzahl unten links #}
+                                        {{ todo_dict[(False, False)] | length}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col col-5">
+                        <div class="row g-0 mb-4">
+                            <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
+                                        {# Anzahl oben rechts #}
+                                        {{ todo_dict[(True, True)] | length}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row g-0">
+                            <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
+                                <div class="card-body">
+                                    <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
+                                        {#Anzahl unten rechts#}
+                                        {{ todo_dict[(False, True)] | length}}
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-2"></div>
+                        <div class="col-10 p-0">
+                            <img src={{ url_for('static', filename="img/DringlichkeitArrow.svg") }} alt="" class="img-fluid w-100">
+                        </div>
+                </div>
+            </div>
+        </div>
+{# Einzelne Felder rendern #}
+    {% with todos00 = todo_dict[(False, False)], todos01 = todo_dict[(False, True)], todos10 = todo_dict[(True, False)], todos11 = todo_dict[(True, True)]%}
+    {{ render_quarter(todos10, "topLeftMatrix", "Aufschreiben")}}
+    {{ render_quarter(todos11, "topRightMatrix", "Sofort erledigen")}}
+    {{ render_quarter(todos00, "bottomLeftMatrix", "Finger weg")}}
+    {{ render_quarter(todos01, "bottomRightMatrix", "Abgeben")}}
+    {% endwith %}
+{% endmacro %}
+
+{% macro render_quarter(todolist, divid, title) %}
+<div id = {{divid}} class="collapse" data-bs-parent="#collapseMatrix">
+    <div class="card bg-uni-lightblue">
+        <div class="card-header">
+            <h3 class="text-center d-inline-block">{{title}}</h3>
+            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
+        </div>
+        {# für jede Aufgabe der Kategorie #}
+        {% for todo in todolist %}
+        <div class="card-body">
+            <a class="btn btn-light rounded-pill shadow-sm w-100" href={{url_for('views.todo_bearbeiten', todoid=todo.id)}}>
+                {# Aufgabenbezeichnung #}
+                {{ todo.bezeichnung }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endmacro %}
