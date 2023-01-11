@@ -35,27 +35,24 @@
             </div>
         </div>
 
-        {% with messages = get_flashed_messages(with_categories=true)%}
+        {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
-            {% for categorie, message in messages%}
-            {%if categorie =='passwort'%}
-            <div class="alert alert-danger alert-dismissable fade show" role='alert'>
-                {{message}}
-                <button type="button" class="close" date-dismiss="alert">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {% else%}
-            <div class="alert alert-success alert-dismissable fade show" role='alert'>
-                {{message}}
-                <button type="button" class="close" date-dismiss="alert">
-                    <span aria-hidden="true">&times;</span>
-                </button>
-            </div>
-            {%endif%}
-            {%endfor%}
-        {%endif%}    
-        {%endwith%}
+            {% for category, message in messages %}
+                {% if category == 'passwort'%}
+                <div class="alert alert-danger alert-dismissable fade show" role="alert">
+                    {{message}}
+                    <button type="button" class="btn btn-close float-end" data-bs-dismiss="alert"></button>
+                </div>
+                {% else %}
+                <div class="alert alert-success alert-dismissable fade show" role="alert">
+                    {{message}}
+                    <button type="button" class="btn btn-close float-end" data-bs-dismiss="alert"></button>
+                </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
 
         
     </section>
