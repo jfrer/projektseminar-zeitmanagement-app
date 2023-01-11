@@ -2,6 +2,8 @@ from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
 from os import path
 from flask_login import LoginManager
+from datetime import datetime
+
 
 db = SQLAlchemy()
 DB_NAME = "datebase.db"
@@ -16,14 +18,26 @@ def create_app():
     #Blueprints importieren und registrieren
     from .views import views
     from .courses import courses
+    from .auth import auth
+    app.register_blueprint(auth, url_prefix='/')
+
     app.register_blueprint(views, url_prefix='/')
     app.register_blueprint(courses, url_prefix='/module')
     #Blueprints für jinja Filter importieren und registrieren
     from .jinja_filters import filter
     app.register_blueprint(filter)
     #Datenbankmodelle importieren und Datenbank erstellen wenn sie noch nicht existiert
-    from .models import Veranstaltung, Termin
+    from .models import Veranstaltung, Termin, User, ToDo
     create_database(app)
+
+    login_manager = LoginManager()
+    login_manager.login_view = 'auth.login'
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(id):
+        return User.query.get(int(id))
+
     return app
 
 def create_database(app):

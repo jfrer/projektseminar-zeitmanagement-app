@@ -1,4 +1,6 @@
 from . import db
+from flask_login import UserMixin
+
 
 class Veranstaltung(db.Model):
     id = db.Column(db.Integer, primary_key=True)
@@ -24,3 +26,8 @@ class ToDo(db.Model):
     dringlichkeit = db.Column(db.Boolean)
     deadline = db.Column(db.DateTime)
     veranstaltungs_id = db.Column(db.Integer, db.ForeignKey('veranstaltung.id'))
+
+class User(db.Model, UserMixin):
+    id = db.Column(db.Integer, primary_key=True)
+    email = db.Column(db.String(150), unique=True)
+    passwort = db.Column(db.String(150))
