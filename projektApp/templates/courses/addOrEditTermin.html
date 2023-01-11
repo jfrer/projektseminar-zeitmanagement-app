@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Termin {{mode}}{% endblock %}
+
+{% block content %}
+<div class="card m-4 rounded-4 bg-uni-lightblue shadow">
+    <div class="card-body p-4">
+        
+        {% if terminid %}
+            <button type="button" class="btn btn-danger float-end" data-bs-toggle="modal" data-bs-target="#deleteModal"><img src={{url_for('static', filename="img/icons8-müll-24.png")}} alt=""></button>
+            <div class="modal fade" tabindex="-1" id="deleteModal">
+                <div class="modal-dialog modal-dialog-centered">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h5 class="modal-title" id="deleteModalLabel">Sind Sie sich sicher?</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                        </div>
+                        <div class="modal-body">
+                            Der Termin wird unwideruflich gelöscht. 
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                            <a href={{url_for('courses.termin_loeschen', terminid=terminid)}} class="btn btn-danger float-end">Löschen</a>          
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+        <h3 class="text-center mb-4">Modul bearbeiten</h3>
+        
+        <form method="POST" class="mx-3">
+
+            {{ form.hidden_tag() }}
+
+            <h4 class="my-3">Termin {{mode}}</h4>
+
+            <div class="mb-3">
+                <strong>{{ form.datum.label(class="form-label px-2") }}</strong>
+                {{ form.datum (class="form-control border-primary rounded-pill shadow-sm p-2") }}
+            </div>
+
+            <div class="mb-3">
+                <strong>{{ form.von_Uhrzeit.label(class="form-label px-2") }}</strong>
+                {{ form.von_Uhrzeit(class="form-control border-primary rounded-pill shadow-sm p-2") }}
+            </div>
+
+            <div class="mb-3">
+                <strong>{{ form.bis_Uhrzeit.label(class="form-label px-2") }}</strong>
+                {{ form.bis_Uhrzeit(class="form-control border-primary rounded-pill shadow-sm p-2") }}
+            </div>
+
+            <h5 class="my-3">Wiederholung</h5>
+            <div class="mb-3">
+                {% for choice in form.wiederholung %}
+                    <tr>
+                        <td>
+                            {{ choice(class="form-check-input") }}
+                            {{ choice.label(class="form-check-label") }}
+                        </td>
+                    </tr>
+                {% endfor %}
+            </div>
+            <div class="">
+                <strong>{{ form.typ.label(class="px-2 mb-2") }}</strong>
+                {{ form.typ(class="form-select rounded-pill border-primary shadow-sm mb-4 p-2") }}
+            </div>
+            <a href={{url_for('courses.modul_bearbeiten', veranstaltungsid=veranstaltungsid)}} class="btn btn-secondary">Zurück</a>
+            {{ form.submit_termin(class="btn btn-primary float-end") }}
+        </form>
+    </div>
+</div>
+{% endblock %}

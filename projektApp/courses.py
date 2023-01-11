@@ -1,0 +1,116 @@
+from flask import Blueprint, render_template, request, flash, url_for, redirect
+from .models import Veranstaltung, Termin
+from . import db
+from .forms import ModulForm, TerminForm
+
+courses = Blueprint('courses',__name__)
+
+@courses.route('/')
+def module():
+    veranstaltungen = db.session.execute(db.select(Veranstaltung)).scalars()
+    return render_template("courses/module.html", veranstaltungen=veranstaltungen)
+
+@courses.route('/modul-hinzufuegen', methods=['GET', 'POST'])
+def modul_hinzufuegen():
+    form = ModulForm()
+    if request.method == 'POST':
+        db.session.rollback() #Wird benötigt damit Datenbankverbindung wieder geöffnet wird. Noch nicht herausgefunden warum Datenbankverbindung vorher noch in Benutzung
+        if form.validate():
+            veranstaltung = Veranstaltung(veranstaltungsname=form.veranstaltungsname.data)
+            veranstaltung_exists = db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname = veranstaltung.veranstaltungsname)).scalar() #scalar_one()
+            if veranstaltung_exists is None:
+               db.session.add(veranstaltung)
+               db.session.commit()
+            else:
+                db.session.rollback()
+                flash('Es existiert bereits eine Veranstaltung unter diesem Namen', category= 'error')
+                return redirect(url_for('courses.modul_hinzufuegen'))
+            if form.submit_termin.data:
+                return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltung.id))
+            elif form.submit_all.data:
+                return redirect(url_for('courses.module'))
+    return render_template("courses/addModul.html", form=form)
+
+@courses.route('/modul_loeschen/<int:veranstaltungsid>', methods=['GET'])
+def modul_loeschen(veranstaltungsid):
+    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    if veranstaltung is not None:
+        db.session.delete(veranstaltung)
+        db.session.commit()
+    else:
+        db.session.rollback()
+    return redirect(url_for('courses.module'))
+
+@courses.route('/modul_bearbeiten/<int:veranstaltungsid>', methods=['GET', 'POST'])
+def modul_bearbeiten(veranstaltungsid):
+    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    form = ModulForm()
+    if request.method == 'GET':
+        form.veranstaltungsname.data = veranstaltung.veranstaltungsname
+    if request.method == 'POST':
+        if form.validate():
+            #Name hat sich geändert
+            if(veranstaltung.veranstaltungsname != form.veranstaltungsname.data):
+                #Check ob eine andere Veranstaltung bereits diesen Namen hat 
+                if (db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname=form.veranstaltungsname.data)).scalar()) is None:
+                    veranstaltung.veranstaltungsname = form.veranstaltungsname.data
+                    db.session.commit()
+                    return redirect(url_for('courses.module'))
+                else:
+                    db.session.rollback()
+                    flash('Es existiert bereits eine Veranstaltung unter diesem Namen', category= 'error')
+            #Name unverändert
+            else:
+                return redirect(url_for('courses.module'))
+    return render_template("courses/editModul.html", form=form, termine=veranstaltung.termine, veranstaltungsid=veranstaltungsid)
+
+@courses.route('termin_bearbeiten/<int:terminid>', methods=['GET','POST'])
+def termin_bearbeiten(terminid):
+    termin = db.get_or_404(Termin, terminid)
+    form = TerminForm()
+    if request.method == 'GET':
+        form.datum.data = termin.datum
+        form.von_Uhrzeit.data = termin.von_Uhrzeit
+        form.bis_Uhrzeit.data = termin.bis_Uhrzeit
+        form.wiederholung.data = termin.wiederholung
+        form.typ.data = termin.typ
+    if request.method == 'POST':
+        if form.validate():
+            #evtl Check ob Änderungen um unnötige Commits zu vermeiden
+            termin.datum = form.datum.data
+            termin.von_Uhrzeit = form.von_Uhrzeit.data
+            termin.bis_Uhzeit = form.bis_Uhrzeit.data
+            termin.wiederholung = form.wiederholung.data
+            termin.typ = form.typ.data
+            db.session.commit()
+            return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=termin.veranstaltungs_id))
+    return render_template("courses/addOrEditTermin.html", form=form, mode="bearbeiten", veranstaltungsid=termin.veranstaltungs_id, terminid = termin.id)
+
+@courses.route('termin_hinzufuegen/<int:veranstaltungsid>', methods=['GET', 'POST'])
+def termin_hinzufuegen(veranstaltungsid):
+    form = TerminForm()
+    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    if request.method == 'POST':
+        if form.validate():
+            termin = Termin(datum=form.datum.data, von_Uhrzeit=form.von_Uhrzeit.data, bis_Uhrzeit=form.bis_Uhrzeit.data, wiederholung = form.wiederholung.data, typ=form.typ.data, veranstaltungs_id=veranstaltung.id)
+            termin_exists = db.session.execute(db.select(Termin).filter_by(datum=termin.datum, von_Uhrzeit=termin.von_Uhrzeit, bis_Uhrzeit=termin.bis_Uhrzeit, typ=termin.typ, veranstaltungs_id=termin.veranstaltungs_id)).scalar()
+            if termin_exists is None:
+                db.session.add(termin)
+                db.session.commit()
+            else:
+                db.session.rollback()
+            return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=veranstaltung.id))
+        else:
+            return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltungsid))
+    return render_template("courses/addOrEditTermin.html", form=form, mode="hinzufügen", veranstaltungsid=veranstaltungsid, terminid=None)
+
+@courses.route('termin_loeschen/<int:terminid>', methods=['GET'])
+def termin_loeschen(terminid):
+    termin = db.get_or_404(Termin, terminid)
+    veranstaltungsid = termin.veranstaltungs_id
+    if termin is not None:
+        db.session.delete(termin)
+        db.session.commit()
+    else:
+        db.session.rollback()
+    return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=veranstaltungsid))

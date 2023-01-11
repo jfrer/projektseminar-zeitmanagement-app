@@ -19,7 +19,7 @@
                     <img src={{ url_for('static', filename ='img/icons8-menü-abgerundet-30.png')}} alt=""> <!--Verlinkung von icons8-->
                 </button>
                 <button type = "button" class = "btn">
-                    <h5 class = "text-white d-inline-block align-top">11. Nov</h5>
+                    <h5 class = "text-white d-inline-block align-top">{{ current_date | date_month_format}}</h5>
                     <img src={{ url_for('static', filename ='img/icons8-kalender-24.png')}} alt="">
                 </button>
             </div>
@@ -48,12 +48,29 @@
                         <a href="/module" class="nav-link" role="button"><h2 class="display-6">Module</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link" role="button"><h2 class="display-5">Tipps und Tricks</h2></a>
+                        <a href="#" class="nav-link" role="button"><h2 class="display-6">Tipps und Tricks</h2></a>
                     </li>
                 </ul>
             </div>
         </div>
     </section>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                {% if category == 'error'%}
+                <div class="alert alert-danger alert-dismissable fade show" role="alert">
+                    {{message}}
+                    <button type="button" class="btn btn-close float-end" data-bs-dismiss="alert"></button>
+                </div>
+                {% else %}
+                <div class="alert alert-success alert-dismissable fade show" role="alert">
+                    {{message}}
+                    <button type="button" class="btn btn-close float-end" data-bs-dismiss="alert"></button>
+                </div>
+                {% endif %}
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
     {% block content %}{% endblock %}
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js" 
     integrity="sha384-OERcA2EqjJCMA+/3y+gxIOqMEjwtxJY7qPCqsdltbNJuaOe923+mo//f6V8Qbsw3" 

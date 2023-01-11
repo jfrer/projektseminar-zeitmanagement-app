@@ -1,0 +1,49 @@
+{% extends "base.html"%}
+{% block title%}Module{% endblock%}
+{% block content %}
+    <!--Modulübersicht (Darstellungsform für mehr als 4 Module fehlt (->im 4. Slot nebeneinander))-->
+    <section id ="mainContent">
+        <div class="card m-4 rounded-4 shadow">
+            <div class="card-body">
+                <div class="row mb-4">
+                    <h3 class="text-center">Module</h3>
+                </div>
+                {% for veranstaltung in veranstaltungen %}
+                    {% if loop.index0 is divisibleby 2 %}<div class="row mb-4">{% endif %}
+                    <div class="col-6">
+                        <div class="card h-100 shadow">
+                            <div class="card-body text-center bg-uni-lightblue">
+                                <h3 class="mt-1 mb-2">{{veranstaltung.veranstaltungsname}}</h3>
+                                <div class="card rounded-circle text-dark quadratic shadow-sm py-4 mb-2">
+                                    <h3>{{veranstaltung.gelernte_Zeit}}h</h3> {# benötigt Filter #}
+                                    <p class="text-muted small">Diese Woche</p>
+                                </div>
+                                {% if veranstaltung.termine %}
+                                {# Wählt alle Prüfungstermine (typ == 4) aus sortiert sie und formatiert ausgegebene Daten mit Customfilter date_format #}
+                                    {% with pruefungstermine = veranstaltung.termine | selectattr('typ', 'equalto', 4) | map(attribute='datum') | list | sort | map('date_format') | list %}
+                                    {%if pruefungstermine %}
+                                        <p class="text-uni-darkblue h6">Klausur: 
+                                        {% for p in pruefungstermine -%}
+                                        {%- if loop.first %}{{ p }}{%- else -%}, {{ p }}{% endif %}
+                                        {%- endfor %}
+                                        </p>
+                                    {% endif %}
+                                    {% endwith %}
+                                {% endif %}
+                                <p class="text-uni-darkblue h6 mb-2">{{ veranstaltung.todos | length }} To-Do's</p>
+                                <a class="btn float-end" href= {{ url_for('courses.modul_bearbeiten', veranstaltungsid = veranstaltung.id )}}><img src={{ url_for('static', filename="img/icons8-edit-24.png")}} alt=""></a>
+                            </div>
+                        </div>
+                    </div>
+                    {# schließt row alle 2 Elemente und auch wenn letzte Reihe nicht aus 2 Elementen besteht #}
+                    {% if loop.index0 is not even or (loop.last and loop.length is not even) %}</div>{% endif %}
+                {% endfor %}
+                <div class="row text-center">
+                    <div class="col-12">
+                        <a type="button" class="btn btn-outline-primary rounded-pill btn-sm text-dark" href={{url_for('courses.modul_hinzufuegen')}}>Modul hinzufügen</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

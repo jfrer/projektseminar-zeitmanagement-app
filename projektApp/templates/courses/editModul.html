@@ -1,0 +1,67 @@
+{% extends "base.html"%}
+{% block title %}Modul bearbeiten{% endblock%}
+
+{% block content %}
+<div class="card m-4 rounded-4 bg-uni-lightblue shadow">
+    <div class="card-body p-4">
+
+        <button type="button" class="btn btn-danger float-end" data-bs-toggle="modal" data-bs-target="#deleteModal"><img src={{url_for('static', filename="img/icons8-müll-24.png")}} alt=""></button>
+        <div class="modal fade" tabindex="-1" id="deleteModal">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="deleteModalLabel">Sind Sie sich sicher?</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        Die Veranstaltung wird unwideruflich gelöscht. 
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
+                        <a href={{url_for('courses.modul_loeschen', veranstaltungsid=veranstaltungsid)}} class="btn btn-danger float-end">Löschen</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-center mb-4">Modul bearbeiten</h3>
+        
+        <form method="POST" class="mx-3">
+            {{ form.hidden_tag() }}
+
+            <div class="mb-3">
+                <strong>{{ form.veranstaltungsname.label(class="m-1") }}</strong>
+                {{ form.veranstaltungsname(class="form-control border-primary rounded-pill shadow-sm") }}
+            </div>
+
+            {% if termine %}
+            {% with dictTyp = {1:"Vorlesung", 2:"Tutorium", 3:"Seminar", 4:"Prüfung", 5:"Sonstiges"}, dictWiederh = {1:"Nie", 2:"Wöchentlich", 3:"alle 2 Wochen", 4:"monatlich", 5:"jährlich"} %}
+                {% for typ, termingruppe in termine | groupby("typ") %}
+                <h4>{{ dictTyp[typ] }}</h4>
+                <div class="col">
+                    <div class="row text-center">
+                        <div class="col-3 p-1"><strong>Datum</strong></div>
+                        <div class="col-3 p-1"><strong>von</strong></div>                       
+                        <div class="col-3 p-1"><strong>bis</strong></div>                       
+                        <div class="col-3 p-1"><strong>Wdh</strong></div>                   
+                    </div>
+                    {% for termin in termingruppe | sort(attribute="datum,von_Uhrzeit")%}
+                    <a href={{url_for('courses.termin_bearbeiten', terminid=termin.id)}} class="btn p-0 w-100">
+                    <div class="row text-center">
+                        <div class="col-3 p-1">{{ termin.datum | date_format }}</div>                    
+                        <div class="col-3 p-1">{{ termin.von_Uhrzeit | time_format }}</div>
+                        <div class="col-3 p-1">{{ termin.bis_Uhrzeit | time_format }}</div>
+                        <div class="col-3 p-1">{{ dictWiederh[termin.wiederholung] }}</div>
+                    </div>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endfor %}
+            {% endwith %}
+            {% endif %}
+            <a href={{url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltungsid)}} class="btn btn-primary mt-3">Termin hinzufügen</a>
+            {{ form.submit_all(class="btn btn-primary float-end mt-3") }}
+        </form>
+    </div>
+</div>
+{% endblock %}
