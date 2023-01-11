@@ -1,4 +1,4 @@
-from flask import Blueprint, render_template, request, redirect, url_for
+from flask import Blueprint, render_template, request, redirect, url_for, abort
 from .models import Veranstaltung, ToDo
 from . import db
 from .forms import ToDoForm
@@ -11,8 +11,10 @@ from flask_login import login_user, login_required, logout_user, current_user
 views = Blueprint('views',__name__)
 
 @views.route('/') #@login_required
+@login_required
 def index():
-    veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
+    veranstaltungen = current_user.veranstaltungen
+    #veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     #todos
     todos = [todo for veranstaltung in veranstaltungen for todo in veranstaltung.todos] #flat list aller todos
     #Gruppieren der ToDos nach Wichtigkeit und Dringlichkeit
@@ -24,9 +26,9 @@ def index():
     morgen = heute + timedelta(days=1)
     uebermorgen = heute + timedelta(days=2)
     #Es gibt keine sich täglich wiederholende Termine, deswegen werden nur nicht zugewiesene Termine auf den nächsten Tag überprüft 
-    termine_heute, other_termine = get_alle_termine_datum(heute, termine)
-    termine_morgen, other_termine = get_alle_termine_datum(morgen, other_termine)
-    termine_uebermorgen = get_alle_termine_datum(uebermorgen, other_termine)[0]
+    termine_heute = get_alle_termine_datum(heute, termine)
+    termine_morgen = get_alle_termine_datum(morgen, termine)
+    termine_uebermorgen = get_alle_termine_datum(uebermorgen, termine)
     #sortieren
     termine_heute.sort(key = attrgetter('von_Uhrzeit'))
     termine_morgen.sort(key = attrgetter('von_Uhrzeit'))
@@ -35,50 +37,51 @@ def index():
 
 
 def get_alle_termine_datum(datum, termine):
+    def is_last_day_of_month(datum):
+        this_month = datum.month
+        next_day_month = (datum + timedelta(days=1)).month
+        return this_month != next_day_month
     termine_heute = []
-    other_termine = termine.copy()
     for termin in termine:
         match termin.wiederholung:
             case 1:
                 #keine Wiederholung, der Check wird bei case 2, 3, 4, 5 implizit mit abgedeckt
                 if datum == termin.datum:
                     termine_heute.append(termin)
-                    other_termine.remove(termin)
             case 2:
                 #jede Woche: Der Abstand der beiden Termine muss 7 Tage betragen und datum muss weiter in der Zukunft liegen als Termin
                 #datum == termin.datum ist auch abgedeckt
                 diff = (datum - termin.datum).days 
                 if diff % 7 == 0 and diff >= 0:
                     termine_heute.append(termin)
-                    other_termine.remove(termin)
             case 3:
                 #alle 2 Wochen: gleiches Prinzip wie jede Woche
                 diff = (datum - termin.datum).days
                 if diff % 14 == 0 and diff >= 0:
                     termine_heute.append(termin)
-                    other_termine.remove(termin)
             case 4:
                 #jeden Monat: Tag gleich
                 #FEHLT: IF heute is letzter Tag des Monats: datum.day <= termin.datum.day
-                if datum.day == termin.datum.day and (datum - termin.datum).days >= 0:
+                if (datum.day == termin.datum.day or is_last_day_of_month(datum) and datum.day < termin.datum.day) and (datum - termin.datum).days >= 0:
                     termine_heute.append(termin)
-                    other_termine.remove(termin)
             case 5:
                 #jedes Jahr: Tag und Monat gleich
                 if datum.day == termin.datum.day and datum.month == termin.datum.month and (datum - termin.datum).days >= 0:
                     termine_heute.append(termin)
-                    other_termine.remove(termin)
             case _:
                 raise ValueError(f'Termin {termin.id} hat Wiederholung {termin.wiederholung}. Geforderte Wiederholung: [1-5]')
-    return termine_heute, other_termine
+    return termine_heute
 
 @views.route('/kalender')
+@login_required
 def kalender():
     return render_template("Kalender.html")
 @views.route('/to-do', methods=['GET', 'POST'])
+@login_required
 def toDo():
     form = ToDoForm()
-    veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
+    veranstaltungen = current_user.veranstaltungen
+    #veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     if veranstaltungen is not None:
         form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
     todos = [todo for veranstaltung in veranstaltungen for todo in veranstaltung.todos] #flat list aller todos
@@ -87,17 +90,22 @@ def toDo():
     todo_dict = {groupname: list(group) for (groupname, group) in groupby(todos, key= attrgetter('wichtigkeit', 'dringlichkeit'))}
     if request.method == 'POST':
         if form.validate():
-            print(form.data)
             todo = ToDo(bezeichnung=form.bezeichnung.data, wichtigkeit=form.wichtigkeit.data, dringlichkeit=form.dringlichkeit.data, deadline=form.deadline.data, veranstaltungs_id=form.veranstaltungs_id.data)
             db.session.add(todo)
             db.session.commit()
             return redirect(url_for('views.toDo'))
     return render_template("todo.html", form=form, todo_dict=todo_dict)
 @views.route('/to-do/bearbeiten/<int:todoid>', methods = ['GET', 'POSt'])
+@login_required
 def todo_bearbeiten(todoid):
     todo = db.get_or_404(ToDo, todoid)
+    #Schutz vor unerlaubtem Zugriff:
+    veranstaltung = db.get_or_404(Veranstaltung, todo.veranstaltungs_id)
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
     form = ToDoForm()
-    veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
+    veranstaltungen = current_user.veranstaltungen
+    #veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     if veranstaltungen is not None:
         form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
     if request.method == 'GET':
@@ -117,16 +125,18 @@ def todo_bearbeiten(todoid):
             return redirect(url_for('views.toDo'))
     return render_template("todoEdit.html", form=form, todo=todo)
 @views.route('to-do/loeschen/<int:todoid>', methods = ['GET'])
+@login_required
 def todo_loeschen(todoid):
     todo = db.get_or_404(ToDo, todoid)
-    if todo is not None:
-        db.session.delete(todo)
-        db.session.commit()
-    else:
-        db.session.rollback()
-    print(request.referrer)
+    #Schutz vor unerlaubtem Zugriff:
+    veranstaltung = db.get_or_404(Veranstaltung, todo.veranstaltungs_id)
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
+    db.session.delete(todo)
+    db.session.commit()
     return redirect(url_for('views.toDo'))
 @views.route('/pomodoro')
+@login_required
 def pomodoro():
     return render_template("pomodoro.html")
 

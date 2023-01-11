@@ -1,23 +1,28 @@
-from flask import Blueprint, render_template, request, flash, url_for, redirect
+from flask import Blueprint, render_template, request, flash, url_for, redirect, abort
 from .models import Veranstaltung, Termin
 from . import db
 from .forms import ModulForm, TerminForm
+from flask_login import login_user, login_required, logout_user, current_user
 
 courses = Blueprint('courses',__name__)
 
 @courses.route('/')
+@login_required
 def module():
-    veranstaltungen = db.session.execute(db.select(Veranstaltung)).scalars()
+    veranstaltungen = current_user.veranstaltungen
+    #veranstaltungen = db.session.execute(db.select(Veranstaltung)).scalars()
     return render_template("courses/module.html", veranstaltungen=veranstaltungen)
 
 @courses.route('/modul-hinzufuegen', methods=['GET', 'POST'])
+@login_required
 def modul_hinzufuegen():
     form = ModulForm()
     if request.method == 'POST':
         db.session.rollback() #Wird benötigt damit Datenbankverbindung wieder geöffnet wird. Noch nicht herausgefunden warum Datenbankverbindung vorher noch in Benutzung
         if form.validate():
-            veranstaltung = Veranstaltung(veranstaltungsname=form.veranstaltungsname.data)
-            veranstaltung_exists = db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname = veranstaltung.veranstaltungsname)).scalar() #scalar_one()
+            veranstaltung = Veranstaltung(veranstaltungsname=form.veranstaltungsname.data, user_id=current_user.id)
+            #filter auch für User bzw. evtl aus Veranstaltungsliste des Users 
+            veranstaltung_exists = db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname = veranstaltung.veranstaltungsname, user_id=veranstaltung.user_id)).scalar() #scalar_one()
             if veranstaltung_exists is None:
                db.session.add(veranstaltung)
                db.session.commit()
@@ -32,18 +37,23 @@ def modul_hinzufuegen():
     return render_template("courses/addModul.html", form=form)
 
 @courses.route('/modul_loeschen/<int:veranstaltungsid>', methods=['GET'])
+@login_required
 def modul_loeschen(veranstaltungsid):
     veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
-    if veranstaltung is not None:
-        db.session.delete(veranstaltung)
-        db.session.commit()
-    else:
-        db.session.rollback()
+    #Schutz vor unerlaubtem Zugriff:
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
+    db.session.delete(veranstaltung)
+    db.session.commit()
     return redirect(url_for('courses.module'))
 
 @courses.route('/modul_bearbeiten/<int:veranstaltungsid>', methods=['GET', 'POST'])
+@login_required
 def modul_bearbeiten(veranstaltungsid):
     veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    #Schutz vor unerlaubtem Zugriff:
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
     form = ModulForm()
     if request.method == 'GET':
         form.veranstaltungsname.data = veranstaltung.veranstaltungsname
@@ -52,7 +62,7 @@ def modul_bearbeiten(veranstaltungsid):
             #Name hat sich geändert
             if(veranstaltung.veranstaltungsname != form.veranstaltungsname.data):
                 #Check ob eine andere Veranstaltung bereits diesen Namen hat 
-                if (db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname=form.veranstaltungsname.data)).scalar()) is None:
+                if (db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname=form.veranstaltungsname.data, user_id=current_user.id)).scalar()) is None:
                     veranstaltung.veranstaltungsname = form.veranstaltungsname.data
                     db.session.commit()
                     return redirect(url_for('courses.module'))
@@ -65,8 +75,13 @@ def modul_bearbeiten(veranstaltungsid):
     return render_template("courses/editModul.html", form=form, termine=veranstaltung.termine, veranstaltungsid=veranstaltungsid)
 
 @courses.route('termin_bearbeiten/<int:terminid>', methods=['GET','POST'])
+@login_required
 def termin_bearbeiten(terminid):
     termin = db.get_or_404(Termin, terminid)
+    #Schutz vor unerlaubtem Zugriff: zugehörige Veranstaltung wird geladen um nachzuschauen ob diese zum eingeloggten User gehört
+    veranstaltung = db.get_or_404(Veranstaltung, termin.veranstaltungs_id)
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
     form = TerminForm()
     if request.method == 'GET':
         form.datum.data = termin.datum
@@ -87,9 +102,13 @@ def termin_bearbeiten(terminid):
     return render_template("courses/addOrEditTermin.html", form=form, mode="bearbeiten", veranstaltungsid=termin.veranstaltungs_id, terminid = termin.id)
 
 @courses.route('termin_hinzufuegen/<int:veranstaltungsid>', methods=['GET', 'POST'])
+@login_required
 def termin_hinzufuegen(veranstaltungsid):
     form = TerminForm()
     veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    #Schutz vor unerlaubtem Zugriff:
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
     if request.method == 'POST':
         if form.validate():
             termin = Termin(datum=form.datum.data, von_Uhrzeit=form.von_Uhrzeit.data, bis_Uhrzeit=form.bis_Uhrzeit.data, wiederholung = form.wiederholung.data, typ=form.typ.data, veranstaltungs_id=veranstaltung.id)
@@ -105,12 +124,13 @@ def termin_hinzufuegen(veranstaltungsid):
     return render_template("courses/addOrEditTermin.html", form=form, mode="hinzufügen", veranstaltungsid=veranstaltungsid, terminid=None)
 
 @courses.route('termin_loeschen/<int:terminid>', methods=['GET'])
+@login_required
 def termin_loeschen(terminid):
     termin = db.get_or_404(Termin, terminid)
-    veranstaltungsid = termin.veranstaltungs_id
-    if termin is not None:
-        db.session.delete(termin)
-        db.session.commit()
-    else:
-        db.session.rollback()
-    return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=veranstaltungsid))
+    #Schutz vor unerlaubtem Zugriff: zugehörige Veranstaltung wird geladen um nachzuschauen ob diese zum eingeloggten User gehört
+    veranstaltung = db.get_or_404(Veranstaltung, termin.veranstaltungs_id)
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
+    db.session.delete(termin)
+    db.session.commit()
+    return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=termin.veranstaltungs_id))
