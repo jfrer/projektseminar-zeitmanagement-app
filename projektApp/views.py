@@ -8,7 +8,7 @@ from datetime import datetime, date, timedelta
 
 views = Blueprint('views',__name__)
 
-@views.route('/')
+@views.route('/') #@login_required
 def index():
     veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     #todos
@@ -127,5 +127,4 @@ def todo_loeschen(todoid):
 @views.route('/pomodoro')
 def pomodoro():
     return render_template("pomodoro.html")
-
 
