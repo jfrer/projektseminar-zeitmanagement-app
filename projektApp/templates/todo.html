@@ -1,188 +1,10 @@
 {% extends "base.html"%}
 {% block title%}To-Do{% endblock %}
 {% block content %}
+{% from "macros.html" import render_matrix%}
     <!--Eisenhower Matrix vom Dashboard-->
     <section id="matrix">
-        <div class="card m-4 rounded-4 shadow">
-            <div class="card-body" id = "collapseMatrix">
-                <div id = "mainMatrix" class="collapse show" data-bs-parent="#collapseMatrix">
-                    <div class="container text-center">
-                        <div class="row mb-2">
-                            <h3>To-Do</h3>
-                        </div>
-                        <div class="row mb-2">
-                            <div class="col col-2 p-0">
-                                <img src={{ url_for('static', filename = 'img/WichtigkeitArrow.svg') }} alt="" class="img-fluid h-100">
-                                <!--<span class="vertical-text align-baseline m-2">Wichtigkeit</span>-->
-                            </div>
-                            <div class="col col-5">
-                                <div class="row g-0 mb-4">
-                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
-                                        <div class="card-body">
-                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topLeftMatrix">
-                                                1
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row g-0">
-                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
-                                        <div class="card-body">
-                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomLeftMatrix">
-                                                2
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="col col-5">
-                                <div class="row g-0 mb-4">
-                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
-                                        <div class="card-body">
-                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#topRightMatrix">
-                                                3
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row g-0">
-                                    <div class="card rounded-3 bg-uni-lightblue quadratic border-light shadow-sm">
-                                        <div class="card-body">
-                                            <button type="button" class="btn btn-outline-primary rounded-circle quadratic my-3" data-bs-toggle="collapse" data-bs-target="#bottomRightMatrix">
-                                                4
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-2"></div>
-                                <div class="col-10 p-0">
-                                    <img src={{ url_for('static', filename="img/DringlichkeitArrow.svg") }} alt="" class="img-fluid w-100">
-                            <!--<span class="m-2">Dringlichkeit</span>-->
-                                </div>
-                        </div>
-                    </div>
-                </div>
-                <div id = "topLeftMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-uni-lightblue">
-                        <div class="card-header">
-                            <h3 class="text-center d-inline-block">Aufschreiben</h3>
-                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Java Abgabe
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    MIW Fallstudie
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Klausuranmeldung
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id = "topRightMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-uni-lightblue">
-                        <div class="card-header">
-                            <h3 class="text-center d-inline-block">Sofort erledigen</h3>
-                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Frontend designen
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    IKS lernen
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id = "bottomLeftMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-uni-lightblue">
-                        <div class="card-header">
-                            <h3 class="text-center d-inline-block">Finger weg</h3>
-                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Dokumentation anfertigen
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Lorem ipsum dolor sit amet.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Lorem ipsum dolor sit amet.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div id = "bottomRightMatrix" class="collapse" data-bs-parent="#collapseMatrix">
-                    <div class="card bg-uni-lightblue">
-                        <div class="card-header">
-                            <h3 class="text-center d-inline-block">Abgeben</h3>
-                            <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Backend
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Lorem ipsum dolor sit amet.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Lorem ipsum dolor sit amet.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-body">
-                            <div class="card rounded-pill shadow-sm">
-                                <div class="card-body">
-                                    Lorem ipsum dolor sit amet.
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        {{ render_matrix(todo_dict) }}
     </section>
     <!--Möglichkeit bei Drücken des Knopfes eine neue To-Do-Aufgabe hinzuzufügen-->
     <section id="addToDo">
@@ -195,29 +17,31 @@
                     <div class="card-body">
                        <button type="button" class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#addButton"></button>
                        <h3 class="text-center mb-4">To-Do hinzufügen</h3>
-                       <form action="" class="px-3">
-                            <select name="veranstaltung" id="veranstaltungInput" class="form-select border-primary rounded-pill mb-4 shadow-sm">
-                                <option selected disabled value="">Modul wählen</option>
-                                <option value="1">IKS</option>
-                                <option value="2">MIS</option>
-                                <option value="3">Programmieren in Java</option>
-                            </select>
-                            <select name="wichtigkeit" id="wichtigkeitInput" class="form-select border-primary rounded-pill mb-4 shadow-sm">
-                                <option selected disabled value="">Wichtigkeit wählen</option>
-                                <option value="0">nicht wichtig</option>
-                                <option value="1">wichtig</option>
-                            </select>
-                            <select name="dringlichkeit" id="dringlichkeitInput" class="form-select border-primary rounded-pill mb-4 shadow-sm">
-                                <option selected disabled value="">Dringlichkeit wählen</option>
-                                <option value="0">nicht dringend</option>
-                                <option value="1">dringend</option>
-                            </select>
-                            <div class="form-floating mb-4">
-                                <input type="text" class="form-control border-primary rounded-pill shadow-sm" name="aufgabe" id="aufgabeInput" placeholder="Dies ist eine Beispielbeschreibung">
-                                <label for="aufgabeInput">Aufgabe</label>
+                       <form method="POST" class="px-3">
+                            {{ form.hidden_tag() }}
+
+                            <div class="mb-4">
+                                <strong>{{ form.veranstaltungs_id.label(class="px-2 mb-2") }}</strong>
+                                {{ form.veranstaltungs_id(class="form-select rounded-pill border-primary shadow-sm p-2") }}
                             </div>
-                            <button class="btn btn-primary float-end" type="submit">Senden</button>
-                       </form>
+                            <div class="mb-4">
+                                <strong>{{ form.wichtigkeit.label(class="px-2 mb-2")}}</strong>
+                                {{ form.wichtigkeit(class="form-select rounded-pill border-primary shadow-sm p-2")}}
+                            </div>
+                            <div class="mb-4">
+                                <strong>{{ form.dringlichkeit.label(class="px-2 mb-2")}}</strong>
+                                {{ form.dringlichkeit(class="form-select rounded-pill border-primary shadow-sm p-2")}}
+                            </div>
+                            <div class="mb-4">
+                                <strong>{{ form.bezeichnung.label(class="form-label px-2")}}</strong>
+                                {{ form.bezeichnung(class="form-control border-primary rounded-pill shadow-sm")}}
+                            </div>
+                            <div class="mb-4">
+                                <strong>{{ form.deadline.label(class="form-label px-2")}}</strong>
+                                {{ form.deadline(class="form-control border-primary rounded-pill shadow-sm")}}
+                            </div>
+                            {{ form.submit_todo(class="btn btn-primary float-end") }}
+                       </form> 
                     </div>
                 </div>
             </div>
