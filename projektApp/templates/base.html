@@ -19,7 +19,7 @@
                     <img src={{ url_for('static', filename ='img/icons8-menü-abgerundet-30.png')}} alt=""> <!--Verlinkung von icons8-->
                 </button>
                 <button type = "button" class = "btn">
-                    <h5 class = "text-white d-inline-block align-top">11. Nov</h5>
+                    <h5 class = "text-white d-inline-block align-top">{{ current_date | date_month_format}}</h5>
                     <img src={{ url_for('static', filename ='img/icons8-kalender-24.png')}} alt="">
                 </button>
             </div>

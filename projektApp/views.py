@@ -4,17 +4,72 @@ from . import db
 from .forms import ToDoForm
 from operator import attrgetter
 from itertools import groupby
+from datetime import datetime, date, timedelta
 
 views = Blueprint('views',__name__)
 
 @views.route('/')
 def index():
     veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
+    #todos
     todos = [todo for veranstaltung in veranstaltungen for todo in veranstaltung.todos] #flat list aller todos
     #Gruppieren der ToDos nach Wichtigkeit und Dringlichkeit
     todos.sort(key = attrgetter('wichtigkeit', 'dringlichkeit'))
     todo_dict = {groupname: list(group) for (groupname, group) in groupby(todos, key= attrgetter('wichtigkeit', 'dringlichkeit'))}
-    return render_template("index.html", todo_dict=todo_dict)
+    #termine
+    termine = [termin for veranstaltung in veranstaltungen for termin in veranstaltung.termine] #flat list aller Termine
+    heute = datetime.today().date()
+    morgen = heute + timedelta(days=1)
+    uebermorgen = heute + timedelta(days=2)
+    #Es gibt keine sich täglich wiederholende Termine, deswegen werden nur nicht zugewiesene Termine auf den nächsten Tag überprüft 
+    termine_heute, other_termine = get_alle_termine_datum(heute, termine)
+    termine_morgen, other_termine = get_alle_termine_datum(morgen, other_termine)
+    termine_uebermorgen = get_alle_termine_datum(uebermorgen, other_termine)[0]
+    #sortieren
+    termine_heute.sort(key = attrgetter('von_Uhrzeit'))
+    termine_morgen.sort(key = attrgetter('von_Uhrzeit'))
+    termine_uebermorgen.sort(key = attrgetter('von_Uhrzeit'))
+    return render_template("index.html", todo_dict=todo_dict, termine_heute=termine_heute, termine_morgen=termine_morgen, termine_uebermorgen=termine_uebermorgen, veranstaltungen=veranstaltungen)
+
+
+def get_alle_termine_datum(datum, termine):
+    termine_heute = []
+    other_termine = termine.copy()
+    for termin in termine:
+        match termin.wiederholung:
+            case 1:
+                #keine Wiederholung, der Check wird bei case 2, 3, 4, 5 implizit mit abgedeckt
+                if datum == termin.datum:
+                    termine_heute.append(termin)
+                    other_termine.remove(termin)
+            case 2:
+                #jede Woche: Der Abstand der beiden Termine muss 7 Tage betragen und datum muss weiter in der Zukunft liegen als Termin
+                #datum == termin.datum ist auch abgedeckt
+                diff = (datum - termin.datum).days 
+                if diff % 7 == 0 and diff >= 0:
+                    termine_heute.append(termin)
+                    other_termine.remove(termin)
+            case 3:
+                #alle 2 Wochen: gleiches Prinzip wie jede Woche
+                diff = (datum - termin.datum).days
+                if diff % 14 == 0 and diff >= 0:
+                    termine_heute.append(termin)
+                    other_termine.remove(termin)
+            case 4:
+                #jeden Monat: Tag gleich
+                #FEHLT: IF heute is letzter Tag des Monats: datum.day <= termin.datum.day
+                if datum.day == termin.datum.day and (datum - termin.datum).days >= 0:
+                    termine_heute.append(termin)
+                    other_termine.remove(termin)
+            case 5:
+                #jedes Jahr: Tag und Monat gleich
+                if datum.day == termin.datum.day and datum.month == termin.datum.month and (datum - termin.datum).days >= 0:
+                    termine_heute.append(termin)
+                    other_termine.remove(termin)
+            case _:
+                raise ValueError(f'Termin {termin.id} hat Wiederholung {termin.wiederholung}. Geforderte Wiederholung: [1-5]')
+    return termine_heute, other_termine
+
 @views.route('/kalender')
 def kalender():
     return render_template("Kalender.html")
