@@ -4,8 +4,9 @@ from flask_login import UserMixin
 
 class Veranstaltung(db.Model):
     id = db.Column(db.Integer, primary_key=True)
-    veranstaltungsname = db.Column(db.String(128), unique=True)
+    veranstaltungsname = db.Column(db.String(128))
     gelernte_Zeit = db.Column(db.Integer, default=0)
+    user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     termine = db.relationship('Termin', cascade="all, delete-orphan") #Termin kann nicht losgelöst von Veranstaltung existieren
     todos = db.relationship('ToDo', cascade="all, delete-orphan") #ToDos auch nicht
     
@@ -31,3 +32,4 @@ class User(db.Model, UserMixin):
     id = db.Column(db.Integer, primary_key=True)
     email = db.Column(db.String(150), unique=True)
     passwort = db.Column(db.String(150))
+    veranstaltungen = db.relationship('Veranstaltung', cascade="all, delete-orphan")
