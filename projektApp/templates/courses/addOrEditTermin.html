@@ -19,7 +19,10 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Abbrechen</button>
-                            <a href={{url_for('courses.termin_loeschen', terminid=terminid)}} class="btn btn-danger float-end">Löschen</a>          
+                            {# Button um Termin zu löschen über POST Request mit ID als GET Parameter #}
+                            <form action={{url_for('courses.termin_loeschen', terminid=terminid)}} method="POST">
+                                <button class="btn btn-danger float-end">Löschen</button>
+                            </form>
                         </div>
                     </div>
                 </div>

@@ -36,7 +36,7 @@ def modul_hinzufuegen():
                 return redirect(url_for('courses.module'))
     return render_template("courses/addModul.html", form=form)
 
-@courses.route('/modul_loeschen/<int:veranstaltungsid>', methods=['GET'])
+@courses.route('/modul_loeschen/<int:veranstaltungsid>', methods=['POST'])
 @login_required
 def modul_loeschen(veranstaltungsid):
     veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
@@ -123,7 +123,7 @@ def termin_hinzufuegen(veranstaltungsid):
             return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltungsid))
     return render_template("courses/addOrEditTermin.html", form=form, mode="hinzufügen", veranstaltungsid=veranstaltungsid, terminid=None)
 
-@courses.route('termin_loeschen/<int:terminid>', methods=['GET'])
+@courses.route('termin_loeschen/<int:terminid>', methods=['POST'])
 @login_required
 def termin_loeschen(terminid):
     termin = db.get_or_404(Termin, terminid)

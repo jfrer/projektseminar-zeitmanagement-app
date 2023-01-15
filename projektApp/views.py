@@ -124,7 +124,7 @@ def todo_bearbeiten(todoid):
             db.session.commit()
             return redirect(url_for('views.toDo'))
     return render_template("todoEdit.html", form=form, todo=todo)
-@views.route('to-do/loeschen/<int:todoid>', methods = ['GET'])
+@views.route('to-do/loeschen/<int:todoid>', methods = ['POST'])
 @login_required
 def todo_loeschen(todoid):
     todo = db.get_or_404(ToDo, todoid)

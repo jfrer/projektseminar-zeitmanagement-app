@@ -29,16 +29,19 @@
                 <strong>{{ form.deadline.label(class="form-label px-2")}}</strong>
                 {{ form.deadline(class="form-control border-primary rounded-pill shadow-sm")}}
             </div>
-            <a href={{url_for('views.todo_loeschen', todoid=todo.id)}} class="btn">
+            {{ form.submit_todo(class="btn btn-primary float-end mt-1") }}
+       </form>
+       {# Button um Todo zu löschen über POST Request mit ID als GET Parameter #}
+        <form action={{url_for('views.todo_loeschen', todoid=todo.id)}} method="POST">            
+            <button class="btn btn-submit">
                 <div class="row">
                     <div class="col p-0">
                         <img src={{url_for('static', filename="img/icons8-häkchen-ja-32.png")}} alt="">
                     </div>
                     <div class="col p-0 ps-1 align-self-center">Erledigt</div>
                 </div>
-            </a>
-            {{ form.submit_todo(class="btn btn-primary float-end") }}
-       </form> 
+            </button>
+    </form>
     </div>
 </div>
 {% endblock %}
