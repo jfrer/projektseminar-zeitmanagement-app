@@ -36,18 +36,7 @@ def modul_hinzufuegen():
                 return redirect(url_for('courses.module'))
     return render_template("courses/addModul.html", form=form)
 
-@courses.route('/modul_loeschen/<int:veranstaltungsid>', methods=['POST'])
-@login_required
-def modul_loeschen(veranstaltungsid):
-    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
-    #Schutz vor unerlaubtem Zugriff:
-    if current_user.id != veranstaltung.user_id:
-        abort(404)
-    db.session.delete(veranstaltung)
-    db.session.commit()
-    return redirect(url_for('courses.module'))
-
-@courses.route('/modul_bearbeiten/<int:veranstaltungsid>', methods=['GET', 'POST'])
+@courses.route('/modul-bearbeiten/<int:veranstaltungsid>', methods=['GET', 'POST'])
 @login_required
 def modul_bearbeiten(veranstaltungsid):
     veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
@@ -74,7 +63,40 @@ def modul_bearbeiten(veranstaltungsid):
                 return redirect(url_for('courses.module'))
     return render_template("courses/editModul.html", form=form, termine=veranstaltung.termine, veranstaltungsid=veranstaltungsid)
 
-@courses.route('termin_bearbeiten/<int:terminid>', methods=['GET','POST'])
+@courses.route('/modul-loeschen/<int:veranstaltungsid>', methods=['POST'])
+@login_required
+def modul_loeschen(veranstaltungsid):
+    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    #Schutz vor unerlaubtem Zugriff:
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
+    db.session.delete(veranstaltung)
+    db.session.commit()
+    return redirect(url_for('courses.module'))
+
+@courses.route('termin-hinzufuegen/<int:veranstaltungsid>', methods=['GET', 'POST'])
+@login_required
+def termin_hinzufuegen(veranstaltungsid):
+    form = TerminForm()
+    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
+    #Schutz vor unerlaubtem Zugriff:
+    if current_user.id != veranstaltung.user_id:
+        abort(404)
+    if request.method == 'POST':
+        if form.validate():
+            termin = Termin(datum=form.datum.data, von_Uhrzeit=form.von_Uhrzeit.data, bis_Uhrzeit=form.bis_Uhrzeit.data, wiederholung = form.wiederholung.data, typ=form.typ.data, veranstaltungs_id=veranstaltung.id)
+            termin_exists = db.session.execute(db.select(Termin).filter_by(datum=termin.datum, von_Uhrzeit=termin.von_Uhrzeit, bis_Uhrzeit=termin.bis_Uhrzeit, typ=termin.typ, veranstaltungs_id=termin.veranstaltungs_id)).scalar()
+            if termin_exists is None:
+                db.session.add(termin)
+                db.session.commit()
+            else:
+                db.session.rollback()
+            return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=veranstaltung.id))
+        else:
+            return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltungsid))
+    return render_template("courses/addOrEditTermin.html", form=form, mode="hinzufügen", veranstaltungsid=veranstaltungsid, terminid=None)
+
+@courses.route('termin-bearbeiten/<int:terminid>', methods=['GET','POST'])
 @login_required
 def termin_bearbeiten(terminid):
     termin = db.get_or_404(Termin, terminid)
@@ -101,29 +123,7 @@ def termin_bearbeiten(terminid):
             return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=termin.veranstaltungs_id))
     return render_template("courses/addOrEditTermin.html", form=form, mode="bearbeiten", veranstaltungsid=termin.veranstaltungs_id, terminid = termin.id)
 
-@courses.route('termin_hinzufuegen/<int:veranstaltungsid>', methods=['GET', 'POST'])
-@login_required
-def termin_hinzufuegen(veranstaltungsid):
-    form = TerminForm()
-    veranstaltung = db.get_or_404(Veranstaltung, veranstaltungsid)
-    #Schutz vor unerlaubtem Zugriff:
-    if current_user.id != veranstaltung.user_id:
-        abort(404)
-    if request.method == 'POST':
-        if form.validate():
-            termin = Termin(datum=form.datum.data, von_Uhrzeit=form.von_Uhrzeit.data, bis_Uhrzeit=form.bis_Uhrzeit.data, wiederholung = form.wiederholung.data, typ=form.typ.data, veranstaltungs_id=veranstaltung.id)
-            termin_exists = db.session.execute(db.select(Termin).filter_by(datum=termin.datum, von_Uhrzeit=termin.von_Uhrzeit, bis_Uhrzeit=termin.bis_Uhrzeit, typ=termin.typ, veranstaltungs_id=termin.veranstaltungs_id)).scalar()
-            if termin_exists is None:
-                db.session.add(termin)
-                db.session.commit()
-            else:
-                db.session.rollback()
-            return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=veranstaltung.id))
-        else:
-            return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltungsid))
-    return render_template("courses/addOrEditTermin.html", form=form, mode="hinzufügen", veranstaltungsid=veranstaltungsid, terminid=None)
-
-@courses.route('termin_loeschen/<int:terminid>', methods=['POST'])
+@courses.route('termin-loeschen/<int:terminid>', methods=['POST'])
 @login_required
 def termin_loeschen(terminid):
     termin = db.get_or_404(Termin, terminid)
