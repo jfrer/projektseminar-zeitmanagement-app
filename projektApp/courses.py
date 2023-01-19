@@ -85,6 +85,7 @@ def termin_hinzufuegen(veranstaltungsid):
     if request.method == 'POST':
         if form.validate():
             termin = Termin(datum=form.datum.data, von_Uhrzeit=form.von_Uhrzeit.data, bis_Uhrzeit=form.bis_Uhrzeit.data, wiederholung = form.wiederholung.data, typ=form.typ.data, veranstaltungs_id=veranstaltung.id)
+            #Termin ist auch gleich, wenn Wiederholungstyp unterschiedlich
             termin_exists = db.session.execute(db.select(Termin).filter_by(datum=termin.datum, von_Uhrzeit=termin.von_Uhrzeit, bis_Uhrzeit=termin.bis_Uhrzeit, typ=termin.typ, veranstaltungs_id=termin.veranstaltungs_id)).scalar()
             if termin_exists is None:
                 db.session.add(termin)
@@ -113,13 +114,20 @@ def termin_bearbeiten(terminid):
         form.typ.data = termin.typ
     if request.method == 'POST':
         if form.validate():
-            #evtl Check ob Änderungen um unnötige Commits zu vermeiden
-            termin.datum = form.datum.data
-            termin.von_Uhrzeit = form.von_Uhrzeit.data
-            termin.bis_Uhzeit = form.bis_Uhrzeit.data
-            termin.wiederholung = form.wiederholung.data
-            termin.typ = form.typ.data
-            db.session.commit()
+            #Check ob Änderungen um unnötige Commits zu vermeiden
+            if not (form.datum.data == termin.datum and form.von_Uhrzeit.data == termin.von_Uhrzeit and form.bis_Uhrzeit.data == termin.bis_Uhrzeit and form.wiederholung.data == termin.wiederholung and form.typ.data == termin.typ):
+                #auch wenn vorher auf Änderungen geprüft wurde: Wenn nur Wiederholung geändert wird (die nicht in Gleichheit zählt), muss sichergestellt werden dass hier nicht derselbe Termin gefunden wird
+                termin_exists = db.session.execute(db.select(Termin).filter(Termin.id != termin.id,Termin.datum==form.datum.data, Termin.von_Uhrzeit ==form.von_Uhrzeit.data, Termin.bis_Uhrzeit==form.bis_Uhrzeit.data, Termin.typ==form.typ.data, Termin.veranstaltungs_id==termin.veranstaltungs_id)).scalar()
+                if termin_exists is None:
+                    termin.datum = form.datum.data
+                    termin.von_Uhrzeit = form.von_Uhrzeit.data
+                    termin.bis_Uhzeit = form.bis_Uhrzeit.data
+                    termin.wiederholung = form.wiederholung.data
+                    termin.typ = form.typ.data
+                    db.session.commit()
+                else:
+                    db.session.rollback()
+                    flash('Für diese Veranstaltung existiert bereits ein anderer Termin mit diesen Daten', category='error')
             return redirect(url_for('courses.modul_bearbeiten', veranstaltungsid=termin.veranstaltungs_id))
     return render_template("courses/addOrEditTermin.html", form=form, mode="bearbeiten", veranstaltungsid=termin.veranstaltungs_id, terminid = termin.id)
 
