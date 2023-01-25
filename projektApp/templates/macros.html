@@ -10,7 +10,7 @@
     </div>
 {% endmacro %}
 
-{% macro render_matrix(todo_dict) %}
+{% macro render_matrix(todo_dict, veranstaltungen) %}
 <div class="card m-4 rounded-4 shadow">
     <div class="card-body" id = "collapseMatrix">
         <div id = "mainMatrix" class="collapse show" data-bs-parent="#collapseMatrix">
@@ -77,14 +77,14 @@
         </div>
 {# Einzelne Felder rendern #}
     {% with todos00 = todo_dict[(False, False)], todos01 = todo_dict[(False, True)], todos10 = todo_dict[(True, False)], todos11 = todo_dict[(True, True)]%}
-    {{ render_quarter(todos10, "topLeftMatrix", "Aufschreiben")}}
-    {{ render_quarter(todos11, "topRightMatrix", "Sofort erledigen")}}
-    {{ render_quarter(todos00, "bottomLeftMatrix", "Finger weg")}}
-    {{ render_quarter(todos01, "bottomRightMatrix", "Abgeben")}}
+    {{ render_quarter(todos10, "topLeftMatrix", "Aufschreiben", veranstaltungen)}}
+    {{ render_quarter(todos11, "topRightMatrix", "Sofort erledigen", veranstaltungen)}}
+    {{ render_quarter(todos00, "bottomLeftMatrix", "Finger weg", veranstaltungen)}}
+    {{ render_quarter(todos01, "bottomRightMatrix", "Abgeben", veranstaltungen)}}
     {% endwith %}
 {% endmacro %}
 
-{% macro render_quarter(todolist, divid, title) %}
+{% macro render_quarter(todolist, divid, title, veranstaltungen) %}
 <div id = {{divid}} class="collapse" data-bs-parent="#collapseMatrix">
     <div class="card bg-uni-lightblue">
         <div class="card-header">
@@ -95,11 +95,41 @@
         {% for todo in todolist %}
         <div class="card-body">
             <a class="btn btn-light rounded-pill shadow-sm w-100" href={{url_for('views.todo_bearbeiten', todoid=todo.id)}}>
-                {# Aufgabenbezeichnung #}
-                {{ todo.bezeichnung }}
+                <b>{{(veranstaltungen | selectattr("id", "equalto", todo.veranstaltungs_id) | first ).veranstaltungsname}}:</b> {{ todo.bezeichnung }}
             </a>
         </div>
         {% endfor %}
+    </div>
+</div>
+{% endmacro %}
+
+{# Reminder #}
+{# Render Terminerinnerung für Prüfungstermine #}
+{% macro render_reminder_termin(pruef_termin, veranstaltungen) %}
+<div class="card m-4 rounded-pill shadow-sm">
+    <div class="card-body">
+        <span class="text-danger">Erinnerung:</span>
+        {% set days_from_now = pruef_termin.datum | days_from_today %}
+        {% set veranstaltungsname = (veranstaltungen | selectattr("id", "equalto", pruef_termin.veranstaltungs_id) | first).veranstaltungsname %}
+        {% if days_from_now == 2 %}Noch {{ days_from_now }} Tage bis zur {{ veranstaltungsname }} Prüfung.
+        {% elif days_from_now == 1 %}Du hast morgen eine {{ veranstaltungsname }} Prüfung.
+        {% elif days_from_now == 0 %}Du hast heute um {{ pruef_termin.von_Uhrzeit | time_format }} Uhr eine {{ veranstaltungsname }} Prüfung.
+        {% endif %}
+    </div>
+</div>
+{% endmacro%}
+{# Render Erinnerung für Todos #}
+{% macro render_reminder_todo(todo, veranstaltungen) %}
+<div class="card m-4 rounded-pill shadow-sm">
+    <div class="card-body">
+        <span class="text-danger">Erinnerung:</span>
+        {% set veranstaltungsname = (veranstaltungen | selectattr("id", "equalto", todo.veranstaltungs_id) | first).veranstaltungsname %}
+        {{ veranstaltungsname }}: {{ todo.bezeichnung }}
+        <div class="text-muted">
+             {% if todo.deadline %}
+             <small><img src={{url_for('static', filename='img/icons8-stoppuhr-24.png')}}> zu erledigen bis: {{ todo.deadline.date() | date_format }} {{ todo.deadline.time() | time_format }}</small>
+            {% endif %}
+        </div>
     </div>
 </div>
 {% endmacro %}

@@ -4,7 +4,8 @@
 {% from "macros.html" import render_matrix%}
     <!--Eisenhower Matrix vom Dashboard-->
     <section id="matrix">
-        {{ render_matrix(todo_dict) }}
+        {# definiert in macros.html #}
+        {{ render_matrix(todo_dict, veranstaltungen) }}
     </section>
     <!--Möglichkeit bei Drücken des Knopfes eine neue To-Do-Aufgabe hinzuzufügen-->
     <section id="addToDo">

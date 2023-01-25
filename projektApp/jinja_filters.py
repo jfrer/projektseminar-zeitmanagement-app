@@ -1,5 +1,6 @@
 #jinja Filter
 from flask import Blueprint
+from datetime import date
 
 
 filter = Blueprint('filter',__name__, template_folder='templates')
@@ -16,9 +17,16 @@ def termin_typ(value):
     return typ_dict[value]
 
 @filter.app_template_filter('date_month_format')
-def date_month_format(date):
+def date_month_format(datum):
     #eigene Abkürzungen für Monat statt der englischen (%b)
     months = {1: 'Jan.', 2: 'Feb.', 3: 'Mär.', 4: 'Apr.', 5: 'Mai', 6: 'Jun.', 7: 'Jul.', 8: 'Aug.', 9: 'Sep.', 10: 'Okt.', 11: 'Nov.', 12: 'Dez.'}
-    day = date.strftime("%d.")
-    month = months[date.month]
+    day = datum.strftime("%d.")
+    month = months[datum.month]
     return f'{day} {month}'
+@filter.app_template_filter('days_from_today')
+def days_from_today(datum):
+    return (datum - date.today()).days
+#nutzt den Filter days_from_today um zu testen ob die deadline eines Todos höchstens 2 Tage in der Zukunft liegt 
+@filter.app_template_test('le_than_2_days')
+def less_than_2_days(deadline):
+    return days_from_today(deadline.date()) <= 2
