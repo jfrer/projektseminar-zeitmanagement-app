@@ -70,64 +70,56 @@
     <section id="overview">
         <div class="card m-4 rounded-4 shadow">
             <div class="card-body">
-                <div id="daySelection">
-                    <div id="today" class="collapse show" data-bs-parent="#daySelection">
-                        <div class="btn-toolbar">
-                            <button class="btn btn-outline-secondary mx-2 active" type="button">Heute</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
-                        </div>
-                        <div class="row">
-                            <div class="mt-2 col-auto p-1">
-                                {% for termin in termine_heute %}
-                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                    <div class="vertical-line-darkblue ps-2">
-                                        <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                        <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                <div id="daySelection" class="carousel slide" data-bs-interval="false">
+                    <div id="selectionButtons" class="">
+                        <button type="button" data-bs-target="#daySelection" data-bs-slide-to="0" class="btn active" aria-label="Heute">Heute</button>
+                        <button type="button" data-bs-target="#daySelection" data-bs-slide-to="1" class="btn" aria-label="Morgen">Morgen</button>
+                        <button type="button" data-bs-target="#daySelection" data-bs-slide-to="2" class="btn" aria-label="Übermorgen">Übermorgen</button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="row">
+                                <div class="mt-2 col-auto p-1">
+                                    {% for termin in termine_heute %}
+                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                        <div class="vertical-line-darkblue ps-2">
+                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                        </div>
                                     </div>
+                                    {% endfor %}
                                 </div>
-                                {% endfor %}
+                            </div> 
+                        </div>
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="my-2 col-auto p-1">
+                                    {% for termin in termine_morgen %}
+                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                        <div class="vertical-line-darkblue ps-2">
+                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div id="tomorrow" class="collapse" data-bs-parent="#daySelection">
-                        <div class="btn-toolbar">
-                            <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button">Heute</button>
-                            <button class="btn btn-outline-secondary me-2 active" type="button">Morgen</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
-                        </div>
-                        <div class="row">
-                            <div class="mt-2 col-auto p-1">
-                                {% for termin in termine_morgen %}
-                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                    <div class="vertical-line-darkblue ps-2">
-                                        <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                        <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="mt-2 col-auto p-1">
+                                    {% for termin in termine_uebermorgen %}
+                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                        <div class="vertical-line-darkblue ps-2">
+                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                        </div>
                                     </div>
+                                    {% endfor %}
                                 </div>
-                                {% endfor %}
                             </div>
                         </div>
-                    </div>
-                    <div id="dayAfterTomorrow" class="collapse" data-bs-parent="#daySelection">
-                        <div class="btn-toolbar">
-                            <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button">Heute</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
-                            <button class="btn btn-outline-secondary me-2 active" type="button">Übermorgen</button>
-                        </div>
-                        <div class="row">
-                            <div class="mt-2 col-auto p-1">
-                                {% for termin in termine_uebermorgen %}
-                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                    <div class="vertical-line-darkblue ps-2">
-                                        <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                        <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
-                                    </div>
-                                </div>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
+                      </div>
                 </div>
             </div>
         </div>
@@ -137,4 +129,15 @@
         {# in macros.html definiert #}
         {{ render_matrix(todo_dict, veranstaltungen) }}
     </section>
+    <script>
+        //bei Wechsel der Slide soll der aktive Button wechseln (Event: slide.bs.carousel)
+        const dayCarousel = document.getElementById('daySelection');
+        dayCarousel.addEventListener('slide.bs.carousel', event => {
+            //event.from ist der Index der vorherigen Slide und event.to der der nächsten
+            prevItem = dayCarousel.querySelector('#selectionButtons').children[event.from];
+            nextItem = dayCarousel.querySelector('#selectionButtons').children[event.to];
+            prevItem.classList.remove("active");
+            nextItem.classList.add("active");
+        });
+    </script>
 {% endblock %}
