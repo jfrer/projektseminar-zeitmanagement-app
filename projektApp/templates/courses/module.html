@@ -15,8 +15,8 @@
                             <div class="card-body text-center bg-uni-lightblue">
                                 <h3 class="mt-1 mb-2">{{veranstaltung.veranstaltungsname}}</h3>
                                 <div class="card rounded-circle text-dark quadratic shadow-sm py-4 mb-2">
-                                    <h3>{{veranstaltung.gelernte_Zeit}}h</h3> {# benötigt Filter #}
-                                    <p class="text-muted small">Diese Woche</p>
+                                    <h3>{{veranstaltung.gelernte_Zeit /60 | round(2) }}h</h3> {# gelernte Zeit ist als Minuten gespeichert #}
+                                    <p class="text-muted small">Gesamt</p>
                                 </div>
                                 {% if veranstaltung.termine %}
                                 {# Wählt alle Prüfungstermine (typ == 4) aus sortiert sie und formatiert ausgegebene Daten mit Customfilter date_format #}

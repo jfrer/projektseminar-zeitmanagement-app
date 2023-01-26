@@ -4,8 +4,8 @@ from . import db
 from .forms import ToDoForm
 from operator import attrgetter
 from itertools import groupby
-from datetime import datetime, date, timedelta
-from flask_login import login_user, login_required, logout_user, current_user
+from datetime import datetime, timedelta
+from flask_login import login_required, current_user
 
 
 views = Blueprint('views',__name__)
@@ -25,7 +25,6 @@ def index():
     heute = datetime.today().date()
     morgen = heute + timedelta(days=1)
     uebermorgen = heute + timedelta(days=2)
-    #Es gibt keine sich täglich wiederholende Termine, deswegen werden nur nicht zugewiesene Termine auf den nächsten Tag überprüft 
     termine_heute = get_alle_termine_datum(heute, termine)
     termine_morgen = get_alle_termine_datum(morgen, termine)
     termine_uebermorgen = get_alle_termine_datum(uebermorgen, termine)
@@ -33,7 +32,9 @@ def index():
     termine_heute.sort(key = attrgetter('von_Uhrzeit'))
     termine_morgen.sort(key = attrgetter('von_Uhrzeit'))
     termine_uebermorgen.sort(key = attrgetter('von_Uhrzeit'))
-    return render_template("index.html", todo_dict=todo_dict, termine_heute=termine_heute, termine_morgen=termine_morgen, termine_uebermorgen=termine_uebermorgen, veranstaltungen=veranstaltungen)
+    #prüfungstermine von heute bis übermorgen für Erinnerungen
+    pruefungen_next = [termin for termin in [*termine_heute, *termine_morgen, *termine_uebermorgen] if termin.typ == 4]
+    return render_template("index.html", todo_dict=todo_dict, termine_heute=termine_heute, termine_morgen=termine_morgen, termine_uebermorgen=termine_uebermorgen, veranstaltungen=veranstaltungen, pruefungen_next=pruefungen_next)
 
 
 def get_alle_termine_datum(datum, termine):
@@ -94,7 +95,7 @@ def toDo():
             db.session.add(todo)
             db.session.commit()
             return redirect(url_for('views.toDo'))
-    return render_template("todo.html", form=form, todo_dict=todo_dict)
+    return render_template("todo.html", form=form, todo_dict=todo_dict, veranstaltungen=veranstaltungen)
 @views.route('/to-do/bearbeiten/<int:todoid>', methods = ['GET', 'POSt'])
 @login_required
 def todo_bearbeiten(todoid):

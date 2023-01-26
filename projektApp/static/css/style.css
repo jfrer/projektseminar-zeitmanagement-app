@@ -34,7 +34,16 @@ body{
 .border-primary {
   border-color:#005F9B !important;
 }
-
+.overlapping-reminder {
+  z-index: -100; 
+  position: absolute; 
+  margin-top: auto;
+  margin-bottom: 2%; 
+  margin-left: 10%; 
+  margin-right: 10%; 
+  width: 80%;
+  opacity:90%; 
+}
 /*Pomodoro und Kalender css --------------------------------------------------*/
 
 /*.center {

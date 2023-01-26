@@ -1,83 +1,143 @@
 {% extends "base.html" %}
 {% block title %}Dashboard{% endblock%}
 {% block content %}
-{% from "macros.html" import render_matrix %}
+{% from "macros.html" import render_matrix, render_reminder_termin, render_reminder_todo %}
     <!--Erinnerung-->
     <section id ="reminder">
-        <div class="card m-4 rounded-pill shadow-sm">
-            <div class="card-body">
-                <span class="text-danger">Erinnerung:</span> Noch 7 Tage bis zur IKS Klausur
+        {# rest_todos entspricht einer flat List aus allen anderen Todos (nicht: wichtig & dringend):
+            default stellt sicher dass es zu keinem Fehler kommt, falls keine Werte in dieser Gruppe sind;
+            sum(start=[]) mit mehreren Listen als Input gibt eine flache (1D) Liste wieder.
+            Für die weitere Verwendung werden außerdem alle Todos aussortiert, 
+            die keine Deadline haben oder deren Deadline weiter als 2 Tage in der Zukunft liegt.
+        #}
+        {% with rest_todos = [todo_dict[(True, False)] | default([]), todo_dict[(False, True)] | default([]), todo_dict[(False, False)] | default([])] | sum(start = []) | rejectattr("deadline", "none") | selectattr("deadline", "le_than_2_days")|list %}
+        {# Nur ein einzelne Erinnerung oder keine -> Dann wird kein ausklappbares Element benötigt#}
+        {% if (pruefungen_next | length) + (todo_dict[(True, True)] | length) + (rest_todos | length) <= 1%}
+        {# konkrete Darstellungen sind in macros.html definiert #}
+            {% if pruefungen_next %}
+                {{ render_reminder_termin(pruefungen_next | first, veranstaltungen) }}
+            {% elif todo_dict[(True, True)]%}
+                {{ render_reminder_todo(todo_dict[(True, True)] | first, veranstaltungen)}}
+            {% elif rest_todos %}
+                {{ render_reminder_todo(rest_todos | first, veranstaltungen)}}
+            {% endif %}
+        {% else %}
+        {# für mehrere Erinnerungen sollen diese ein und ausklappbar sein, um nicht den gesamten Bildschirm einzunehmen. 
+            Dabei soll die erste Erinnerung ausgeklappt werden können.#}
+        <div id="collapseReminder">
+            <div id="firstReminder" class="collapse show" data-bs-parent="#collapseReminder">
+                <div class="row" style="position: relative;">
+                    <div>
+                        <a class="text-decoration-none link-dark" data-bs-toggle="collapse" href="#collapsedReminder" role="button">
+                            {% if pruefungen_next %}
+                                {{ render_reminder_termin(pruefungen_next | first, veranstaltungen) }}
+                            {% elif todo_dict[(True, True)]%}
+                                {{ render_reminder_todo(todo_dict[(True, True)] | first, veranstaltungen)}}
+                            {% elif rest_todos %}
+                                {{ render_reminder_todo(rest_todos | first, veranstaltungen)}}
+                            {% endif %}
+                        </a>
+                    </div>
+                    <div class="card rounded-pill shadow-sm align-self-end overlapping-reminder">
+                        <div class="card-body"><span class="text-white" aria-hidden="true">Invisible Text</span></div>
+                    </div>
+                </div>
+            </div>    
+            <div id="collapsedReminder"class="collapse" data-bs-parent="#collapseReminder">
+                <button class="btn btn-outline-white text-white float-end mx-3 my-1" data-bs-toggle="collapse" data-bs-target="#firstReminder">^ Weniger</button>
+                <br>
+                {% if pruefungen_next %}
+                    {% for pruef_termin in pruefungen_next %}
+                        {{ render_reminder_termin(pruef_termin, veranstaltungen) }}
+                    {% endfor %}
+                {% endif %}
+                {% if todo_dict[(True, True)] %}
+                    {% for todo in todo_dict[(True, True)]%}
+                        {{ render_reminder_todo(todo, veranstaltungen) }}
+                    {% endfor %}
+                {% endif%}
+                {% if rest_todos %}
+                    {% for todo in rest_todos %}
+                        {{ render_reminder_todo(todo, veranstaltungen)}}
+                    {% endfor %}
+                {% endif %}
             </div>
         </div>
+        {% endif %}
+        {% endwith %}
     </section>
     <!--Überblick Module-->
     <section id="overview">
         <div class="card m-4 rounded-4 shadow">
             <div class="card-body">
-                <div id="daySelection">
-                    <div id="today" class="collapse show" data-bs-parent="#daySelection">
-                        <div class="btn-toolbar">
-                            <button class="btn btn-outline-secondary mx-2 active" type="button">Heute</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
-                        </div>
-                        <div class="row">
-                            <div class="mt-2 col-auto p-1">
-                                {% for termin in termine_heute %}
-                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                    <div class="vertical-line-darkblue ps-2">
-                                        <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                        <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                <div id="daySelection" class="carousel slide" data-bs-interval="false">
+                    <div id="selectionButtons" class="">
+                        <button type="button" data-bs-target="#daySelection" data-bs-slide-to="0" class="btn active" aria-label="Heute">Heute</button>
+                        <button type="button" data-bs-target="#daySelection" data-bs-slide-to="1" class="btn" aria-label="Morgen">Morgen</button>
+                        <button type="button" data-bs-target="#daySelection" data-bs-slide-to="2" class="btn" aria-label="Übermorgen">Übermorgen</button>
+                    </div>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <div class="row">
+                                <div class="mt-2 col-auto p-1">
+                                    {% for termin in termine_heute %}
+                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                        <div class="vertical-line-darkblue ps-2">
+                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                        </div>
                                     </div>
+                                    {% endfor %}
                                 </div>
-                                {% endfor %}
+                            </div> 
+                        </div>
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="my-2 col-auto p-1">
+                                    {% for termin in termine_morgen %}
+                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                        <div class="vertical-line-darkblue ps-2">
+                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
                             </div>
                         </div>
-                    </div>
-                    <div id="tomorrow" class="collapse" data-bs-parent="#daySelection">
-                        <div class="btn-toolbar">
-                            <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button">Heute</button>
-                            <button class="btn btn-outline-secondary me-2 active" type="button">Morgen</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#dayAfterTomorrow" type="button">Übermorgen</button>
-                        </div>
-                        <div class="row">
-                            <div class="mt-2 col-auto p-1">
-                                {% for termin in termine_morgen %}
-                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                    <div class="vertical-line-darkblue ps-2">
-                                        <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                        <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                        <div class="carousel-item">
+                            <div class="row">
+                                <div class="mt-2 col-auto p-1">
+                                    {% for termin in termine_uebermorgen %}
+                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                        <div class="vertical-line-darkblue ps-2">
+                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                        </div>
                                     </div>
+                                    {% endfor %}
                                 </div>
-                                {% endfor %}
                             </div>
                         </div>
-                    </div>
-                    <div id="dayAfterTomorrow" class="collapse" data-bs-parent="#daySelection">
-                        <div class="btn-toolbar">
-                            <button class="btn btn-outline-secondary mx-2" data-bs-toggle="collapse" data-bs-target ="#today" type="button">Heute</button>
-                            <button class="btn btn-outline-secondary me-2" data-bs-toggle="collapse" data-bs-target ="#tomorrow" type="button">Morgen</button>
-                            <button class="btn btn-outline-secondary me-2 active" type="button">Übermorgen</button>
-                        </div>
-                        <div class="row">
-                            <div class="mt-2 col-auto p-1">
-                                {% for termin in termine_uebermorgen %}
-                                <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                    <div class="vertical-line-darkblue ps-2">
-                                        <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                        <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
-                                    </div>
-                                </div>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
+                      </div>
                 </div>
             </div>
         </div>
     </section>
     <!--Eisenhower Matrix-->
     <section id="matrix">
-        {{ render_matrix(todo_dict) }}
+        {# in macros.html definiert #}
+        {{ render_matrix(todo_dict, veranstaltungen) }}
     </section>
+    <script>
+        //bei Wechsel der Slide soll der aktive Button wechseln (Event: slide.bs.carousel)
+        const dayCarousel = document.getElementById('daySelection');
+        dayCarousel.addEventListener('slide.bs.carousel', event => {
+            //event.from ist der Index der vorherigen Slide und event.to der der nächsten
+            prevItem = dayCarousel.querySelector('#selectionButtons').children[event.from];
+            nextItem = dayCarousel.querySelector('#selectionButtons').children[event.to];
+            prevItem.classList.remove("active");
+            nextItem.classList.add("active");
+        });
+    </script>
 {% endblock %}
