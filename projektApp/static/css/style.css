@@ -133,4 +133,112 @@ body{
   margin-top: 20px;
   border-radius: 7px;
 }
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Timer*/
+.main-container{
+  width: 100%;
+  height: 30em;
+}
+.circle-container{
+  width: 250px;
+  height:250px;
+  border-radius: 50%;
+  background-color: #bbb;
+  position: absolute;
+  overflow: hidden;
+  z-index: 1;
+}
+.startcircle{
+  width: 250px;
+  height:250px;
+  border-radius: 50%;
+  background-color: #bbb;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.semicircle{
+  width: 50%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: right center;
+}
+
+
+
+.semicircle:nth-child(1){
+  background-color: grey;
+  z-index: 2;
+}
+.semicircle:nth-child(2){
+  background-color:grey;
+  z-index: 3;
+  
+}
+.semicircle:nth-child(3){
+  background-color:#bbb;
+  z-index: 4;
+  display: none;
+}
+
+.blackcircle{
+  width: 220px;
+  height:220px;
+  border-radius: 50%;
+  background-color:#50a5d2;
+  position: absolute;
+  z-index: 6;
+}
+.box{
+  width: 100px;
+  height: 50px;
+  background-color:#50a5d2;
+  z-index: 7;
+  position: absolute;
+  
+}
+
+
+/*.main-container:hover .semicircle:nth-child(1){
+  transform: rotate(180deg);
+  transition: 1s linear;
+}
+*/
+
+
+.margin-top1 {
+  margin-top: 10px; 
+
+}
+.margin-top2 {
+  margin-top: -25%; 
+}
+.margin-bot {
+    margin-bottom: 15%; 
+}
+.margin-bot2 {
+  margin-bottom: -15%; 
+}
+
+
+
+.bordercolor{
+    
+    border-width: 0px;
+    border-style:solid;
+    width: 75%;
+    border-radius: 2em;
+}
 

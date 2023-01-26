@@ -1,32 +1,152 @@
 {% extends "base.html"%}
 {% block title%}Pomodoro{% endblock%}
 {% block content%}
-    <section id="pomodoroButton">
-            <div class="">
-                <div class="card bg-white shadow bordercolor container-fluid w-75">
-                <h3 class="margin-top1 text-center">Pomodoro</h3>
-                    <select class="form-select margin-top1" aria-label="Default select example">
-                        <option selected>Modul wählen</option>
-                        <option value="1">IKS</option>
-                        <option value="2">Jahresabschluss</option>
-                        <option value="3">Makro</option>
-                    </select>
-                    <div class="col bg-uni-lightblue margin-top1 rounded-circle text-center quadratic container-fluid shadow">
-                        <h3>25 min</h3>
-                    </div>
-                    <div class="text-center">
-                        <button type="button" class=" btn btn-primary margin-top1 margin-bot">Start</button>
-                    </div>
-                    
+
+<section id="pomodoroButton">
+    <div class="">
+        <div class="card bg-white shadow bordercolor container-fluid w-75">
+            <h3 class="margin-top1 text-center margin-bot">Pomodoro</h3>
+            <div class="mb-4">
+                <form method="POST" class="px-3">
+                    {{ form.hidden_tag() }}
+                    <strong>{{ form.veranstaltungs_id.label(class="px-2 mb-2") }}</strong>
+                    {{ form.veranstaltungs_id(class="form-select rounded-pill border-primary shadow-sm p-2" ) }}
+                </form>
+            </div>
+            <div class="main-container center">
+                <div class="circle-container center">
+                    <div class="semicircle"></div>
+                    <div class="semicircle"></div>
+                    <div class="semicircle"></div>
+                    <div class="startcircle"></div>
+                    <div class="blackcircle"></div>
+                    <div class="box center">
+                    <h2><p id="timer">25:00</p></h2>
                 </div>
             </div>
-    </section>
-    
-        
-       <!--  <div class="center margin-top1 timer" id="timer">25 : 00</div>
+        </div>
+        <div class="background center margin-bot margin-top2"> 
+            <button class="btn" onclick="" id="btn">Start</button> 
+        </div>        
+    </div>    
+</section>  
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
+<script>
+
+const semicircle = document.querySelectorAll('.semicircle ');
+var minutes;
+var reload;
+var timerLoop;//kreis
+let time;// in sekunden
+let startstop= document.getElementById('btn');
+let run= false;
+let runTime= "25min";
+let start="Start";
+let workload=0;
+let id= document.getElementById('veranstaltungs_id').value;
+
+console.log(id);
+function func(){
+    $.post(window.location.href,{
+      id: id,
+      zeit: workload
+    });
+   }
+startstop.addEventListener("click", function(){
+
+  
+   
+   const countdown = document.getElementById('timer');
+   if(!run) {
+      if (runTime === "25min") {
+         time = 4;
+       } else {
+         time = 5*60;
+       }
+      
+      reload = setInterval(update, 1000);
+      kreis(time);
+   function update(){
+      minutes= Math.floor(time/60);
+      let seconds = time%60;
+      seconds = seconds <10 ? '0' + seconds : seconds;
+      countdown.innerHTML= `${minutes}: ${seconds}`;
+      time--;
+   
+      if(time === 0) {
+         if (runTime === "25min") {
+           runTime = "5min";
+           time = 5;
+           kreis(time);
+           workload=workload+25;
+           func();
+          
+           
+           
+         } else {
+           runTime = "25min";
+           time = 25*60;
+           kreis(time);
+         }
+      }
+
+   }
+   run = true;
+   startstop.innerHTML = "Stop";
+}else{
+   workload= workload+minutes;
+   clearInterval(reload);
+   clearInterval(timerLoop);
+   run = false;
+   startstop.innerHTML = "Start";
+   
+}
+   
+})
 
 
-        <div class="center margin-top2 timer">
-            <button onclick="startTimer(1)">Start</button>
-        </div> -->
+
+
+function kreis(time){
+   const hr = 0;
+   const min=0;
+   const sec=time;
+
+   const hours = hr*3600000;
+   const minutes = min*60000;
+   const seconds = sec*1000;
+   const setTime = hours+minutes+seconds;
+   const start=Date.now();
+   const futureTime= start+ setTime;
+
+   document.querySelector('.startcircle').style.display='none';
+   
+   timerLoop= setInterval(countDownTimer);
+   
+   
+
+   function countDownTimer(){
+      //const timerLoop = setInterval(countDownTimer);
+      const currentTime= Date.now();
+      const remainingTime= futureTime-currentTime;
+      const angle = (remainingTime/setTime)*360;
+
+      if(angle>180){
+         semicircle[2].style.display= 'none';
+         semicircle[0].style.transform= 'rotate(180deg)';
+         semicircle[1].style.transform= `rotate(${angle}deg)`;
+      } else{
+         semicircle[2].style.display= 'block';
+         semicircle[0].style.transform= `rotate(${angle}deg)`;
+         semicircle[1].style.transform= `rotate(${angle}deg)`;
+      }
+      if(remainingTime<0){
+         
+         clearInterval(timerLoop);
+         
+         }
+   }
+   
+}
+</script>
 {% endblock %}

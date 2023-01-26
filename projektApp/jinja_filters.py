@@ -15,6 +15,17 @@ def time_format(value, format="%H:%M"):
 def termin_typ(value):
     typ_dict = {1: 'Vorlesung', 2: 'Tutorium', 3: 'Seminar', 4: 'Prüfung', 5: 'Sonstiges'}
     return typ_dict[value]
+@filter.app_template_filter('learning_time_format')
+def learning_time_format(value):
+    h = value // 60
+    m = value % 60
+    if h == 0:
+        return f'{m}m'
+    elif m == 0:
+        return f'{h}h'
+    else:
+        return f'{h}h:{m}m'
+
 
 @filter.app_template_filter('date_month_format')
 def date_month_format(datum):

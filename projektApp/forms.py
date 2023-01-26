@@ -21,3 +21,5 @@ class ToDoForm(FlaskForm):
     dringlichkeit = SelectField('Dringlichkeit wählen', choices=[(0, 'nicht dringend'), (1, 'dringend')], coerce=int, validators=[validators.InputRequired()])
     deadline = DateTimeLocalField('Zu erledigen bis (optional)', validators=[validators.Optional()], format="%Y-%m-%dT%H:%M") #format beschreibt nicht das Anzeigeformat (das ist local abhängig von den Browser Einstellungen), sondern das Format der übermittelten Daten
     submit_todo = SubmitField('Speichern')
+class PomodoroForm(FlaskForm):
+    veranstaltungs_id = SelectField('Modul wählen', choices=[], coerce=int, validators=[validators.InputRequired()]) #anfangs leer initialisert, dynamisch: (veranstaltungsid, 'Veranstaltungsname')

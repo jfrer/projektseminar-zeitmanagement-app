@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, url_for, abort
 from .models import Veranstaltung, ToDo
 from . import db
-from .forms import ToDoForm
+from .forms import ToDoForm, PomodoroForm
 from operator import attrgetter
 from itertools import groupby
 from datetime import datetime, timedelta
@@ -76,7 +76,7 @@ def get_alle_termine_datum(datum, termine):
 @views.route('/kalender')
 @login_required
 def kalender():
-    return render_template("Kalender.html")
+    return render_template("kalender.html")
 @views.route('/to-do', methods=['GET', 'POST'])
 @login_required
 def toDo():
@@ -136,8 +136,18 @@ def todo_loeschen(todoid):
     db.session.delete(todo)
     db.session.commit()
     return redirect(url_for('views.toDo'))
-@views.route('/pomodoro')
+@views.route('/pomodoro', methods=['GET','POST'])
 @login_required
 def pomodoro():
-    return render_template("pomodoro.html")
+    form= PomodoroForm()
+    veranstaltungen = current_user.veranstaltungen
+    if veranstaltungen is not None:
+        form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
+    if request.method== 'POST':
+        id=request.form["id"]   
+        zeit=request.form["zeit"] 
+        veranstaltung= db.get_or_404(Veranstaltung,id)
+        veranstaltung.gelernte_Zeit +=int(zeit)
+        db.session.commit()
+    return render_template("pomodoro.html", form=form)
 
