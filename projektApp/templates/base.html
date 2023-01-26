@@ -13,46 +13,46 @@
 </head>
 <body>
     <!--Navigation-->
-    <section id = "navigation">
-        <nav class = "navbar">
-            <div class = "container-fluid">
-                <button class= "btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#toggleOffCanvas">
+    <section id="navigation">
+        <nav class="navbar">
+            <div class="container-fluid">
+                <button class="btn" type="button" data-bs-toggle="offcanvas" data-bs-target="#toggleOffCanvas">
                     <img src={{ url_for('static', filename ='img/icons8-menü-abgerundet-30.png')}} alt=""> <!--Verlinkung von icons8-->
                 </button>
-                <button type = "button" class = "btn">
-                    <h5 class = "text-white d-inline-block align-top">{{ current_date | date_month_format}}</h5>
+                <a href= {{ url_for('views.kalender', jahr=current_date.year, monat=current_date.month) }} type="button" class="btn">
+                    <h5 class="text-white d-inline-block align-top">{{ current_date | date_month_format}}</h5>
                     <img src={{ url_for('static', filename ='img/icons8-kalender-24.png')}} alt="">
-                </button>
+                </a>
             </div>
         </nav>
-        <div class = "offcanvas offcanvas-start w-50 p-2 rounded-end text-white" tabindex = "-1" id = "toggleOffCanvas">
+        <div class="offcanvas offcanvas-start w-50 p-2 rounded-end text-white" tabindex="-1" id="toggleOffCanvas">
             <div class="offcanvas-header">
-                <button type = "button" class = "navbar-toggler text-reset" data-bs-dismiss = "offcanvas">
+                <button type="button" class = "navbar-toggler text-reset" data-bs-dismiss = "offcanvas">
                     <img src={{ url_for('static', filename ='img/icons8-menü-abgerundet-30.png')}} alt="">
                 </button>
             </div>
             <div class="offcanvas-body">
                 <ul class="navbar-nav">
                     <li class="nav-item">
-                        <a href="/" class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
+                        <a href={{ url_for('views.index') }} class="nav-link" role="button"><h2 class="display-6">Dashboard</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="/kalender" class="nav-link" role="button"><h2 class="display-6">Zeitplan</h2></a>
+                        <a href={{ url_for('views.kalender', jahr=current_date.year, monat=current_date.month) }} class="nav-link" role="button"><h2 class="display-6">Zeitplan</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="/to-do" class="nav-link" role="button"><h2 class="display-6">To-Do</h2></a>
+                        <a href={{ url_for('views.toDo') }} class="nav-link" role="button"><h2 class="display-6">To-Do</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="/pomodoro" class="nav-link" role="button"><h2 class="display-6">Pomodoro</h2></a>
+                        <a href={{ url_for('views.pomodoro') }} class="nav-link" role="button"><h2 class="display-6">Pomodoro</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="/module" class="nav-link" role="button"><h2 class="display-6">Module</h2></a>
+                        <a href={{ url_for('courses.module') }} class="nav-link" role="button"><h2 class="display-6">Module</h2></a>
                     </li>
                     <li class="nav-item">
                         <a href="#" class="nav-link" role="button"><h2 class="display-6">Tipps und Tricks</h2></a>
                     </li>
                     <li class="nav-item">
-                        <a href="/logout" class="nav-link" role="button"><h2 class="display-6">Logout</h2></a>
+                        <a href={{ url_for('auth.logout') }} class="nav-link" role="button"><h2 class="display-6">Logout</h2></a>
                     </li>
                 </ul>
             </div>

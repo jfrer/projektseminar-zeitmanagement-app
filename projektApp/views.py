@@ -1,10 +1,11 @@
 from flask import Blueprint, render_template, request, redirect, url_for, abort
 from .models import Veranstaltung, ToDo
 from . import db
-from .forms import ToDoForm, PomodoroForm
+from .forms import ToDoForm, PomodoroForm, KalenderForm
 from operator import attrgetter
 from itertools import groupby
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, date
+from calendar import monthrange
 from flask_login import login_required, current_user
 
 
@@ -73,10 +74,25 @@ def get_alle_termine_datum(datum, termine):
                 raise ValueError(f'Termin {termin.id} hat Wiederholung {termin.wiederholung}. Geforderte Wiederholung: [1-5]')
     return termine_heute
 
-@views.route('/kalender')
+@views.route('/kalender/<int:jahr>/<int:monat>', methods=['GET', 'POST'])
 @login_required
-def kalender():
-    return render_template("kalender.html")
+def kalender(jahr, monat):
+    form = KalenderForm()
+    form.jahr.choices = [(jahr-1, jahr-1), (jahr, jahr), (jahr+1, jahr+1)] #letztes Jahr, dieses Jahr, nächstes Jahr
+    veranstaltungen = current_user.veranstaltungen #werden benötigt um zu den Terminen die passende Veranstaltung anzuzeigen & für Termine
+    if request.method == 'GET':
+        form.jahr.data = jahr
+        form.monat.data = monat
+        termine = [termin for veranstaltung in veranstaltungen for termin in veranstaltung.termine] #flat list aller Termine
+        tage = [date(jahr, monat, tag) for tag in range(1, monthrange(jahr, monat)[-1] + 1)] #monthrange gibt (Wochentag des 1. tages, Anzahl Tage) für den Monat und das Jahr wieder, nur Anzahl Tage benötigt
+        #enthält alle {Tag:Termine} Paare für den aktuellen Monat, für die Tage die Termine haben. Termine sind sortiert nach Startzeit 
+        calendar_dict = {tag: sorted(get_alle_termine_datum(tag, termine), key=attrgetter('von_Uhrzeit')) for tag in tage if get_alle_termine_datum(tag, termine)}
+        print(calendar_dict) #zum Test
+    if request.method == 'POST':
+        if form.validate():
+            return redirect(url_for('views.kalender', jahr=form.jahr.data, monat=form.monat.data))
+    return render_template("kalender.html", form=form, veranstaltungen=veranstaltungen, calendar_dict=calendar_dict)
+
 @views.route('/to-do', methods=['GET', 'POST'])
 @login_required
 def toDo():
