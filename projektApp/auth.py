@@ -38,7 +38,7 @@ def signup():
         passwort = request.form.get('passwort')
         passwort2 = request.form.get('passwort2')
 
-        user = User.query.filter_by(email = email).first()
+        user = db.session.execute(db.select(User).filter_by(email = email)).scalar()#User.query.filter_by(email = email).first()
         if user:
             flash('Email existiert schon', category='passwort')
 
