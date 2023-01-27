@@ -15,7 +15,7 @@
                             <div class="card-body text-center bg-uni-lightblue">
                                 <h3 class="mt-1 mb-2">{{veranstaltung.veranstaltungsname}}</h3>
                                 <div class="card rounded-circle text-dark quadratic shadow-sm py-4 mb-2">
-                                    <h3>{{ veranstaltung.gelernte_Zeit | learning_time_format }}</h3> {# gelernte Zeit ist als Minuten gespeichert #}
+                                    <h3>{{ veranstaltung.gelernte_Zeit | learning_time_format }}</h3> {# gelernte Zeit ist in Minuten gespeichert #}
                                     <p class="text-muted small">Gesamt</p>
                                 </div>
                                 {% if veranstaltung.termine %}

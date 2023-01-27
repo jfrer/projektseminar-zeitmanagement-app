@@ -130,6 +130,7 @@
         {{ render_matrix(todo_dict, veranstaltungen) }}
     </section>
     <script>
+        //für Terminüberblick
         //bei Wechsel der Slide soll der aktive Button wechseln (Event: slide.bs.carousel)
         const dayCarousel = document.getElementById('daySelection');
         dayCarousel.addEventListener('slide.bs.carousel', event => {

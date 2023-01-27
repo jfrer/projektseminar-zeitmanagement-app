@@ -13,7 +13,7 @@ def create_app():
     app.config['SECRET_KEY'] = '\xa4\xa3W\xe4hSY\xf4\x84\x1a&\xb0\x05\r\x10\xafg\x18\x07\xfd\xa4\x19\xf4\x99' #generiert mit os.urandom(24)
     app.config['SQLALCHEMY_DATABASE_URI'] = f'sqlite:///{DB_NAME}'
     db.init_app(app)
-    #Context Processor der aktuelles Datum global verfügbar macht
+    #Context Processor der aktuelles Datum global verfügbar macht (unten definiert)
     app.context_processor(get_today)
     #Blueprints importieren und registrieren
     from .views import views
@@ -25,7 +25,7 @@ def create_app():
     #Blueprints für jinja Filter importieren und registrieren
     from .jinja_filters import filter
     app.register_blueprint(filter)
-    #Datenbankmodelle importieren und Datenbank erstellen wenn sie noch nicht existiert
+    #Datenbankmodelle importieren und Datenbank erstellen wenn sie noch nicht existiert (Funktion dafür unten definiert)
     from .models import Veranstaltung, Termin, User, ToDo
     create_database(app)
 

@@ -5,20 +5,28 @@ from datetime import date
 
 filter = Blueprint('filter',__name__, template_folder='templates')
 
+#Formatierung Datum mit Jahr
 @filter.app_template_filter('date_format')
 def date_format(value, format="%d.%m.%y"):
     return value.strftime(format)
+
+#Formatierung Uhrzeit
 @filter.app_template_filter('time_format')
 def time_format(value, format="%H:%M"):
     return value.strftime(format)
+
+#Termintyp ist in Datenbank als Int von 1-5 gespeichert, Auflösung erfolgt durch den Filter
 @filter.app_template_filter('termin_typ')
 def termin_typ(value):
     typ_dict = {1: 'Vorlesung', 2: 'Tutorium', 3: 'Seminar', 4: 'Prüfung', 5: 'Sonstiges'}
     return typ_dict[value]
+
+#Formatierung der gelernten Zeit für Modulübersicht
 @filter.app_template_filter('learning_time_format')
 def learning_time_format(value):
-    h = value // 60
-    m = value % 60
+    #value ist gelernete Zeit in Minuten
+    h = value // 60 #Stunden
+    m = value % 60 #Minuten
     if h == 0:
         return f'{m}m'
     elif m == 0:
@@ -26,7 +34,7 @@ def learning_time_format(value):
     else:
         return f'{h}h:{m}m'
 
-
+#Formatierung Datum ohne Jahr mit abgekürztem Monat
 @filter.app_template_filter('date_month_format')
 def date_month_format(datum):
     #eigene Abkürzungen für Monat statt der englischen (%b)
@@ -34,9 +42,12 @@ def date_month_format(datum):
     day = datum.strftime("%d.")
     month = months[datum.month]
     return f'{day} {month}'
+
+#gibt wieder wie viele Tage das Datum in der Zukunft liegt (negativ für vergangende Tage)
 @filter.app_template_filter('days_from_today')
 def days_from_today(datum):
     return (datum - date.today()).days
+
 #nutzt den Filter days_from_today um zu testen ob die deadline eines Todos höchstens 2 Tage in der Zukunft liegt 
 @filter.app_template_test('le_than_2_days')
 def less_than_2_days(deadline):

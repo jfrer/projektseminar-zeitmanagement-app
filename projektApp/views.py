@@ -11,11 +11,10 @@ from flask_login import login_required, current_user
 
 views = Blueprint('views',__name__)
 
-@views.route('/') #@login_required
+@views.route('/')
 @login_required
 def index():
     veranstaltungen = current_user.veranstaltungen
-    #veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     #todos
     todos = [todo for veranstaltung in veranstaltungen for todo in veranstaltung.todos] #flat list aller todos
     #Gruppieren der ToDos nach Wichtigkeit und Dringlichkeit
@@ -37,7 +36,7 @@ def index():
     pruefungen_next = [termin for termin in [*termine_heute, *termine_morgen, *termine_uebermorgen] if termin.typ == 4]
     return render_template("index.html", todo_dict=todo_dict, termine_heute=termine_heute, termine_morgen=termine_morgen, termine_uebermorgen=termine_uebermorgen, veranstaltungen=veranstaltungen, pruefungen_next=pruefungen_next)
 
-
+#Das Dashboard und der Kalender nutzen diese Funktion, die eine Liste von Terminen danach filtert, ob sie an einem bestimmten Tag stattfinden (out-of-place) 
 def get_alle_termine_datum(datum, termine):
     def is_last_day_of_month(datum):
         this_month = datum.month
@@ -63,11 +62,12 @@ def get_alle_termine_datum(datum, termine):
                     termine_heute.append(termin)
             case 4:
                 #jeden Monat: Tag gleich
-                #FEHLT: IF heute is letzter Tag des Monats: datum.day <= termin.datum.day
+                #außerdem find monatliche Termine, die an einem Tag stattfinden sollen, der im kürzeren Monat nicht existiert stattdessen am letzten Tag des Monats statt
                 if (datum.day == termin.datum.day or is_last_day_of_month(datum) and datum.day < termin.datum.day) and (datum - termin.datum).days >= 0:
                     termine_heute.append(termin)
             case 5:
                 #jedes Jahr: Tag und Monat gleich
+                #Specialcase für jährliche Termine die am 29. Februar stattfinden nicht implementiert
                 if datum.day == termin.datum.day and datum.month == termin.datum.month and (datum - termin.datum).days >= 0:
                     termine_heute.append(termin)
             case _:
@@ -112,6 +112,7 @@ def toDo():
             db.session.commit()
             return redirect(url_for('views.toDo'))
     return render_template("todo.html", form=form, todo_dict=todo_dict, veranstaltungen=veranstaltungen)
+
 @views.route('/to-do/bearbeiten/<int:todoid>', methods = ['GET', 'POSt'])
 @login_required
 def todo_bearbeiten(todoid):
@@ -122,7 +123,6 @@ def todo_bearbeiten(todoid):
         abort(404)
     form = ToDoForm()
     veranstaltungen = current_user.veranstaltungen
-    #veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     if veranstaltungen is not None:
         form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
     if request.method == 'GET':
@@ -141,6 +141,7 @@ def todo_bearbeiten(todoid):
             db.session.commit()
             return redirect(url_for('views.toDo'))
     return render_template("todoEdit.html", form=form, todo=todo)
+
 @views.route('to-do/loeschen/<int:todoid>', methods = ['POST'])
 @login_required
 def todo_loeschen(todoid):
@@ -152,6 +153,7 @@ def todo_loeschen(todoid):
     db.session.delete(todo)
     db.session.commit()
     return redirect(url_for('views.toDo'))
+
 @views.route('/pomodoro', methods=['GET','POST'])
 @login_required
 def pomodoro():

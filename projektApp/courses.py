@@ -10,7 +10,6 @@ courses = Blueprint('courses',__name__)
 @login_required
 def module():
     veranstaltungen = current_user.veranstaltungen
-    #veranstaltungen = db.session.execute(db.select(Veranstaltung)).scalars()
     return render_template("courses/module.html", veranstaltungen=veranstaltungen)
 
 @courses.route('/modul-hinzufuegen', methods=['GET', 'POST'])
@@ -18,10 +17,10 @@ def module():
 def modul_hinzufuegen():
     form = ModulForm()
     if request.method == 'POST':
-        db.session.rollback() #Wird benötigt damit Datenbankverbindung wieder geöffnet wird. Noch nicht herausgefunden warum Datenbankverbindung vorher noch in Benutzung
+        #db.session.rollback() #Wird benötigt damit Datenbankverbindung wieder geöffnet wird. Noch nicht herausgefunden warum Datenbankverbindung vorher noch in Benutzung
         if form.validate():
             veranstaltung = Veranstaltung(veranstaltungsname=form.veranstaltungsname.data, user_id=current_user.id)
-            #filter auch für User bzw. evtl aus Veranstaltungsliste des Users 
+            #existiert bereits eine Veranstaltung unter diesem Namen für diesen User? Nur hinzufügen, wenn nicht
             veranstaltung_exists = db.session.execute(db.select(Veranstaltung).filter_by(veranstaltungsname = veranstaltung.veranstaltungsname, user_id=veranstaltung.user_id)).scalar() #scalar_one()
             if veranstaltung_exists is None:
                db.session.add(veranstaltung)
@@ -29,11 +28,11 @@ def modul_hinzufuegen():
             else:
                 db.session.rollback()
                 flash('Es existiert bereits eine Veranstaltung unter diesem Namen', category= 'error')
-                return redirect(url_for('courses.modul_hinzufuegen'))
+                return redirect(url_for('courses.modul_hinzufuegen')) #auf Seite bleiben, wenn Name bereits existiert
             if form.submit_termin.data:
-                return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltung.id))
+                return redirect(url_for('courses.termin_hinzufuegen', veranstaltungsid=veranstaltung.id)) #zu Termine hinzufügen wechseln
             elif form.submit_all.data:
-                return redirect(url_for('courses.module'))
+                return redirect(url_for('courses.module')) #zur Modulseite zurück
     return render_template("courses/addModul.html", form=form)
 
 @courses.route('/modul-bearbeiten/<int:veranstaltungsid>', methods=['GET', 'POST'])
@@ -85,7 +84,7 @@ def termin_hinzufuegen(veranstaltungsid):
     if request.method == 'POST':
         if form.validate():
             termin = Termin(datum=form.datum.data, von_Uhrzeit=form.von_Uhrzeit.data, bis_Uhrzeit=form.bis_Uhrzeit.data, wiederholung = form.wiederholung.data, typ=form.typ.data, veranstaltungs_id=veranstaltung.id)
-            #Termin ist auch gleich, wenn Wiederholungstyp unterschiedlich
+            #Termin ist auch gleich, wenn Wiederholungstyp unterschiedlich. Es sollen keine gleichen Termine für eine Veranstaltung existieren
             termin_exists = db.session.execute(db.select(Termin).filter_by(datum=termin.datum, von_Uhrzeit=termin.von_Uhrzeit, bis_Uhrzeit=termin.bis_Uhrzeit, typ=termin.typ, veranstaltungs_id=termin.veranstaltungs_id)).scalar()
             if termin_exists is None:
                 db.session.add(termin)
