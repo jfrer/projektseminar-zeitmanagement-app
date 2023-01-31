@@ -169,3 +169,7 @@ def pomodoro():
         db.session.commit()
     return render_template("pomodoro.html", form=form)
 
+@views.route('/tipsundtricks', methods=['GET', 'POST'])
+@login_required
+def tipsundtricks():
+    return render_template("tipsundtricks.html")
