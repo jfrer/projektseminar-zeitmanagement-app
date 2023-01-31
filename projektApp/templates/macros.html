@@ -93,7 +93,7 @@
 
 {# Reminder #}
 {# Render Terminerinnerung für Prüfungstermine #}
-{% macro render_reminder_termin(pruef_termin, veranstaltungen) %}
+{% macro render_reminder_termin(pruef_termin, veranstaltungen, is_first, number_of_reminders) %}
 <div class="card m-4 rounded-pill shadow-sm">
     <div class="card-body">
         <span class="text-danger">Erinnerung:</span>
@@ -103,11 +103,16 @@
         {% elif days_from_now == 1 %}Du hast morgen eine {{ veranstaltungsname }} Prüfung.
         {% elif days_from_now == 0 %}Du hast heute um {{ pruef_termin.von_Uhrzeit | time_format }} Uhr eine {{ veranstaltungsname }} Prüfung.
         {% endif %}
+        {% if is_first %}
+         <span class="position-absolute translate-middle badge rounded-pill bg-danger p-2 reminder-badge-top">
+            {{ number_of_reminders }}<span class="visually-hidden">Erinnerungen</span>
+        </span>
+        {% endif %}
     </div>
 </div>
 {% endmacro%}
 {# Render Erinnerung für Todos #}
-{% macro render_reminder_todo(todo, veranstaltungen) %}
+{% macro render_reminder_todo(todo, veranstaltungen, is_first, number_of_reminders) %}
 <div class="card m-4 rounded-pill shadow-sm">
     <div class="card-body">
         <span class="text-danger">Erinnerung:</span>
@@ -118,6 +123,11 @@
              <small><img src={{url_for('static', filename='img/icons8-stoppuhr-24.png')}}> zu erledigen bis: {{ todo.deadline.date() | date_format }} {{ todo.deadline.time() | time_format }}</small>
             {% endif %}
         </div>
+        {% if is_first %}
+         <span class="position-absolute translate-middle badge rounded-pill bg-danger p-2 reminder-badge-top">
+            {{ number_of_reminders }}<span class="visually-hidden">Erinnerungen</span>
+        </span>
+        {% endif %}
     </div>
 </div>
 {% endmacro %}

@@ -2,20 +2,6 @@
 body{
   background: linear-gradient(#005F9B,#50a5d2 50%, transparent 50%) no-repeat;
   }
-.offcanvas {
-  background: linear-gradient(#005F9B 50%,#50a5d2 100%, transparent 0%) no-repeat;
-  bottom: initial;
-}
-.vertical-text {
-  writing-mode: vertical-lr;
-  rotate: 180deg;
-}
-.offcanvas {
-  bottom: initial;
-}
-.quadratic {
-  aspect-ratio: 1 / 1;
-}
 /*css für login*/
 .willkommen {
   margin: 80px 50px;
@@ -46,10 +32,6 @@ body{
     justify-content: space-evenly;
     align-items: center;
 }
-
-/*.card {
-  border-radius: 1rem;
-}ersetzt durch rounded-4 (= 1rem)*/
 
 .login-input {
   margin-top: 20px;

@@ -11,8 +11,9 @@
             die keine Deadline haben oder deren Deadline weiter als 2 Tage in der Zukunft liegt.
         #}
         {% with rest_todos = [todo_dict[(True, False)] | default([]), todo_dict[(False, True)] | default([]), todo_dict[(False, False)] | default([])] | sum(start = []) | rejectattr("deadline", "none") | selectattr("deadline", "le_than_2_days")|list %}
+        {% with number_of_reminders = (pruefungen_next | length) + (todo_dict[(True, True)] | length) + (rest_todos | length) %}
         {# Nur ein einzelne Erinnerung oder keine -> Dann wird kein ausklappbares Element benötigt#}
-        {% if (pruefungen_next | length) + (todo_dict[(True, True)] | length) + (rest_todos | length) <= 1%}
+        {% if number_of_reminders <= 1%}
         {# konkrete Darstellungen sind in macros.html definiert #}
             {% if pruefungen_next %}
                 {{ render_reminder_termin(pruefungen_next | first, veranstaltungen) }}
@@ -26,22 +27,15 @@
             Dabei soll die erste Erinnerung ausgeklappt werden können.#}
         <div id="collapseReminder">
             <div id="firstReminder" class="collapse show" data-bs-parent="#collapseReminder">
-                <div class="row" style="position: relative;">
-                    <div>
-                        <a class="text-decoration-none link-dark" data-bs-toggle="collapse" href="#collapsedReminder" role="button">
-                            {% if pruefungen_next %}
-                                {{ render_reminder_termin(pruefungen_next | first, veranstaltungen) }}
-                            {% elif todo_dict[(True, True)]%}
-                                {{ render_reminder_todo(todo_dict[(True, True)] | first, veranstaltungen)}}
-                            {% elif rest_todos %}
-                                {{ render_reminder_todo(rest_todos | first, veranstaltungen)}}
-                            {% endif %}
-                        </a>
-                    </div>
-                    <div class="card rounded-pill shadow-sm align-self-end overlapping-reminder">
-                        <div class="card-body"><span class="text-white" aria-hidden="true">Invisible Text</span></div>
-                    </div>
-                </div>
+                <a class="text-decoration-none link-dark" data-bs-toggle="collapse" href="#collapsedReminder" role="button">
+                    {% if pruefungen_next %}
+                        {{ render_reminder_termin(pruefungen_next | first, veranstaltungen, is_first=true, number_of_reminders=number_of_reminders) }}
+                    {% elif todo_dict[(True, True)]%}
+                        {{ render_reminder_todo(todo_dict[(True, True)] | first, veranstaltungen, is_first=true, number_of_reminders=number_of_reminders)}}
+                    {% elif rest_todos %}
+                        {{ render_reminder_todo(rest_todos | first, veranstaltungen, is_first=true, number_of_reminders=number_of_reminders)}}
+                    {% endif %}
+                </a>
             </div>    
             <div id="collapsedReminder"class="collapse" data-bs-parent="#collapseReminder">
                 <button class="btn btn-outline-white text-white float-end mx-3 my-1" data-bs-toggle="collapse" data-bs-target="#firstReminder">^ Weniger</button>
@@ -64,6 +58,7 @@
             </div>
         </div>
         {% endif %}
+        {% endwith %}
         {% endwith %}
     </section>
     <!--Überblick Module-->

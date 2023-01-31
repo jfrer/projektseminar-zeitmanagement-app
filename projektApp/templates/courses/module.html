@@ -13,9 +13,9 @@
                     <div class="col-6">
                         <div class="card h-100 shadow">
                             <div class="card-body text-center bg-uni-lightblue">
-                                <h3 class="mt-1 mb-2">{{veranstaltung.veranstaltungsname}}</h3>
+                                <h4 class="mt-1 mb-2" style="hyphens: auto;">{{veranstaltung.veranstaltungsname}}</h4> {#Line Breaks für sehr lange Modultitel#}
                                 <div class="card rounded-circle text-dark quadratic shadow-sm py-4 mb-2">
-                                    <h3>{{ veranstaltung.gelernte_Zeit | learning_time_format }}</h3> {# gelernte Zeit ist in Minuten gespeichert #}
+                                    <h5>{{ veranstaltung.gelernte_Zeit | learning_time_format }}</h5> {# gelernte Zeit ist in Minuten gespeichert #}
                                     <p class="text-muted small">Gesamt</p>
                                 </div>
                                 {% if veranstaltung.termine %}

@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, flash, url_for, redirect,
 from .models import Veranstaltung, Termin
 from . import db
 from .forms import ModulForm, TerminForm
-from flask_login import login_user, login_required, logout_user, current_user
+from flask_login import login_required, current_user
 
 courses = Blueprint('courses',__name__)
 
@@ -120,7 +120,7 @@ def termin_bearbeiten(terminid):
                 if termin_exists is None:
                     termin.datum = form.datum.data
                     termin.von_Uhrzeit = form.von_Uhrzeit.data
-                    termin.bis_Uhzeit = form.bis_Uhrzeit.data
+                    termin.bis_Uhrzeit = form.bis_Uhrzeit.data
                     termin.wiederholung = form.wiederholung.data
                     termin.typ = form.typ.data
                     db.session.commit()

@@ -16,8 +16,8 @@ class Termin(db.Model):
     datum = db.Column(db.Date)
     von_Uhrzeit = db.Column(db.Time)
     bis_Uhrzeit = db.Column(db.Time)
-    wiederholung = db.Column(db.Integer) #1 Nie, 2 Wöchentlich, 3 alle 2 Wochen, 4 monatlich, 5 jährlich
-    typ = db.Column(db.Integer) #1 Vorlesung, 2 Tutorium, 3 Seminar, 4 Prüfung, 5 Sonstiges
+    wiederholung = db.Column(db.Integer) #1 Nie, 2 Wöchentlich, 3 alle 2 Wochen, 4 monatlich, 5 jährlich -> wird über Lookup Funktion get_alle_termine_datum aufgelöst
+    typ = db.Column(db.Integer) #1 Vorlesung, 2 Tutorium, 3 Seminar, 4 Prüfung, 5 Sonstiges -> Wird über Jinja Filter termin_typ (in jinja_filters) aufgelöst
     veranstaltungs_id = db.Column(db.Integer, db.ForeignKey('veranstaltung.id'))
 
 class ToDo(db.Model):

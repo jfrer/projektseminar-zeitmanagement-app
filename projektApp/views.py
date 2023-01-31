@@ -87,7 +87,7 @@ def kalender(jahr, monat):
         tage = [date(jahr, monat, tag) for tag in range(1, monthrange(jahr, monat)[-1] + 1)] #monthrange gibt (Wochentag des 1. tages, Anzahl Tage) für den Monat und das Jahr wieder, nur Anzahl Tage benötigt
         #enthält alle {Tag:Termine} Paare für den aktuellen Monat, für die Tage die Termine haben. Termine sind sortiert nach Startzeit 
         calendar_dict = {tag: sorted(get_alle_termine_datum(tag, termine), key=attrgetter('von_Uhrzeit')) for tag in tage if get_alle_termine_datum(tag, termine)}
-        print(calendar_dict) #zum Test
+        #POST ohne Nebeneffekte sollte eigentlich ein GET Request sein, macht aber die Nutzung von Route Parametern ohne zusätzliches JavaScript möglich
     if request.method == 'POST':
         if form.validate():
             return redirect(url_for('views.kalender', jahr=form.jahr.data, monat=form.monat.data))

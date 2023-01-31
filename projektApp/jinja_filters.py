@@ -42,7 +42,13 @@ def date_month_format(datum):
     day = datum.strftime("%d.")
     month = months[datum.month]
     return f'{day} {month}'
-
+#Formatierung mit vollem Monat für Zeitplan
+@filter.app_template_filter('date_full_month_format')
+def date_full_month_format(datum):
+    months = {1: 'Januar', 2: 'Februar', 3: 'März', 4: 'April', 5: 'Mai', 6: 'Juni', 7: 'Juli', 8: 'August', 9: 'September', 10: 'Oktober', 11: 'November', 12: 'Dezember'}
+    day = datum.strftime("%d.")
+    month = months[datum.month]
+    return f'{day} {month}'
 #gibt wieder wie viele Tage das Datum in der Zukunft liegt (negativ für vergangende Tage)
 @filter.app_template_filter('days_from_today')
 def days_from_today(datum):
