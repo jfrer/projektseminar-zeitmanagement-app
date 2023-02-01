@@ -10,7 +10,7 @@
                 <form method="POST" class="px-3">
                     {{ form.hidden_tag() }}
                     <strong>{{ form.veranstaltungs_id.label(class="px-2 mb-2") }}</strong>
-                    {{ form.veranstaltungs_id(class="form-select rounded-pill border-primary shadow-sm p-2" ) }}
+                    {{ form.veranstaltungs_id(class="form-select rounded-pill border-primary shadow-sm p-2") }}
                 </form>
             </div>
             <div class="main-container center">
@@ -31,122 +31,5 @@
     </div>    
 </section>  
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
-<script>
-
-const semicircle = document.querySelectorAll('.semicircle ');
-var minutes;
-var reload;
-var timerLoop;//kreis
-let time;// in sekunden
-let startstop= document.getElementById('btn');
-let run= false;
-let runTime= "25min";
-let start="Start";
-let workload=0;
-let id= document.getElementById('veranstaltungs_id').value;
-
-console.log(id);
-function func(){
-    $.post(window.location.href,{
-      id: id,
-      zeit: workload
-    });
-   }
-startstop.addEventListener("click", function(){
-
-  
-   
-   const countdown = document.getElementById('timer');
-   if(!run) {
-      if (runTime === "25min") {
-         time = 4;
-       } else {
-         time = 5*60;
-       }
-      
-      reload = setInterval(update, 1000);
-      kreis(time);
-   function update(){
-      minutes= Math.floor(time/60);
-      let seconds = time%60;
-      seconds = seconds <10 ? '0' + seconds : seconds;
-      countdown.innerHTML= `${minutes}: ${seconds}`;
-      time--;
-   
-      if(time === 0) {
-         if (runTime === "25min") {
-           runTime = "5min";
-           time = 5;
-           kreis(time);
-           workload=workload+25;
-           func();
-          
-           
-           
-         } else {
-           runTime = "25min";
-           time = 25*60;
-           kreis(time);
-         }
-      }
-
-   }
-   run = true;
-   startstop.innerHTML = "Stop";
-}else{
-   workload= workload+minutes;
-   clearInterval(reload);
-   clearInterval(timerLoop);
-   run = false;
-   startstop.innerHTML = "Start";
-   
-}
-   
-})
-
-
-
-
-function kreis(time){
-   const hr = 0;
-   const min=0;
-   const sec=time;
-
-   const hours = hr*3600000;
-   const minutes = min*60000;
-   const seconds = sec*1000;
-   const setTime = hours+minutes+seconds;
-   const start=Date.now();
-   const futureTime= start+ setTime;
-
-   document.querySelector('.startcircle').style.display='none';
-   
-   timerLoop= setInterval(countDownTimer);
-   
-   
-
-   function countDownTimer(){
-      //const timerLoop = setInterval(countDownTimer);
-      const currentTime= Date.now();
-      const remainingTime= futureTime-currentTime;
-      const angle = (remainingTime/setTime)*360;
-
-      if(angle>180){
-         semicircle[2].style.display= 'none';
-         semicircle[0].style.transform= 'rotate(180deg)';
-         semicircle[1].style.transform= `rotate(${angle}deg)`;
-      } else{
-         semicircle[2].style.display= 'block';
-         semicircle[0].style.transform= `rotate(${angle}deg)`;
-         semicircle[1].style.transform= `rotate(${angle}deg)`;
-      }
-      if(remainingTime<0){
-         
-         clearInterval(timerLoop);
-         
-         }
-   }
-   
-}
-</script>
+<script src={{url_for('static', filename='js/pomodoroTimer.js')}}></script>
 {% endblock %}
