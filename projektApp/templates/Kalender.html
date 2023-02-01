@@ -17,12 +17,17 @@
 					</div>
 				</div>
         	</form>
-			{# list group horizontal mit einzelnen Tagen als a als list items href ist id des Tages#}
 		</div>
         {% if calendar_dict %}
-			{# div mit scroll spy spezifikationen #}
-            {% for tag, terminliste in calendar_dict.items() %}
-                <h4 class="mt-3 mb-1">{{ tag | date_full_month_format }}</h4> {# id dynamisch für scrollspy#}
+            <div id="scrollCalendar" class="scroll-calendar">
+			{% for tag, terminliste in calendar_dict.items() %}
+                <h4 id="tag-{{tag | date_day_only }}" class="mt-3 mb-1">
+					{% if tag | days_from_today == -1 %}Gestern
+					{% elif tag | days_from_today == 0%}Heute
+					{% elif tag | days_from_today == 1%}Morgen
+					{% elif tag | days_from_today == 2%}Übermorgen
+					{% else %}{{ tag | date_full_month_format }}{% endif %}
+				</h4> {# id dynamisch für autoscroll auf aktuellen Tag#}
 				<ul class="list-group">
                 {% for termin in terminliste %}
 					<a href={{url_for('courses.termin_bearbeiten', terminid=termin.id)}} class="list-group-item mb-2 shadow-sm">
@@ -31,8 +36,10 @@
                 {% endfor %}
 				</ul>
             {% endfor %}
+			</div>
         {% endif %}
     </div>
   </div>
 </section>
+<script src={{url_for('static', filename='js/calendarScroll.js')}}></script>
 {% endblock %}

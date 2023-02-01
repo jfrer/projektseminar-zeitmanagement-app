@@ -49,6 +49,11 @@ def date_full_month_format(datum):
     day = datum.strftime("%d.")
     month = months[datum.month]
     return f'{day} {month}'
+
+#nur den Tag
+@filter.app_template_filter('date_day_only')
+def date_day_only(datum):
+    return datum.strftime("%d")
 #gibt wieder wie viele Tage das Datum in der Zukunft liegt (negativ für vergangende Tage)
 @filter.app_template_filter('days_from_today')
 def days_from_today(datum):

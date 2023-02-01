@@ -120,7 +120,9 @@
         {{ veranstaltungsname }}: {{ todo.bezeichnung }}
         <div class="text-muted">
              {% if todo.deadline %}
-             <small><img src={{url_for('static', filename='img/icons8-stoppuhr-24.png')}}> zu erledigen bis: {{ todo.deadline.date() | date_format }} {{ todo.deadline.time() | time_format }}</small>
+             <small {% if todo.deadline.date() | days_from_today <0 %}class="text-danger"{%elif todo.deadline.date() | days_from_today <= 2 %}class="text-warning"{% endif %}>
+                <img src={{url_for('static', filename='img/icons8-stoppuhr-24.png')}} style="transform: scale(0.8);"> zu erledigen bis: {{ todo.deadline.date() | date_format }} {{ todo.deadline.time() | time_format }}
+            </small>
             {% endif %}
         </div>
         {% if is_first %}

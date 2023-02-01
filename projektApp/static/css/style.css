@@ -43,6 +43,11 @@ body{
   top: 12%;
   left: 95%;
 }
+.scroll-calendar {
+  position: relative;
+  height: 70vh;
+  overflow-y: scroll;
+}
 /*Login css ---------------------------------------------------*/
 /*.willkommen {
   margin: 80px 50px;
