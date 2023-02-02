@@ -27,7 +27,7 @@ startstop.addEventListener("click", function(){
    const countdown = document.getElementById('timer');
    if(!run) {
       if (runTime === "25min") {
-         time = 15;
+         time = 24*60+59;
        } else {
          time = 5*60;
        }
@@ -45,7 +45,7 @@ startstop.addEventListener("click", function(){
       if(time === 0) {
          if (runTime === "25min") {
            runTime = "5min";
-           time = 10;
+           time = 5*60;
            clearInterval(timerLoop);
            kreis(time);
            workload=25;
