@@ -11,14 +11,15 @@ let workload=0;
 let id= document.getElementById('veranstaltungs_id').value;
 
 
-console.log(id);
-function func(){
+// POST Request mit id des Ausgewählten Moduls und der bearbeiteten Zeit
+function post_Request(){
     id= document.getElementById('veranstaltungs_id').value;
     $.post(window.location.href,{
       id: id,
       zeit: workload
     });
    }
+   // StartStop Button 
 startstop.addEventListener("click", function(){
 
   
@@ -26,13 +27,14 @@ startstop.addEventListener("click", function(){
    const countdown = document.getElementById('timer');
    if(!run) {
       if (runTime === "25min") {
-         time = 24*60+59;
+         time = 15;
        } else {
          time = 5*60;
        }
       
       reload = setInterval(update, 1000);
       kreis(time);
+      // Update Funktion stellt den Timer dar
    function update(){
       minutes= Math.floor(time/60);
       let seconds = time%60;
@@ -43,11 +45,11 @@ startstop.addEventListener("click", function(){
       if(time === 0) {
          if (runTime === "25min") {
            runTime = "5min";
-           time = 5*60;
+           time = 10;
            clearInterval(timerLoop);
            kreis(time);
-           workload=workload+25;
-           func();
+           workload=25;
+           post_Request();
           
            
            
@@ -64,8 +66,14 @@ startstop.addEventListener("click", function(){
    startstop.innerHTML = "Stop";
    document.getElementById('veranstaltungs_id').disabled=true;
 }else{
-   workload= (25-minutes);
-   func();
+   if(runTime==="5min"){
+      workload=0;
+   }
+   else{
+      workload= (25-minutes);
+   }
+   
+   post_Request();
    clearInterval(reload);
    clearInterval(timerLoop);
    run = false;
@@ -77,7 +85,7 @@ startstop.addEventListener("click", function(){
 
 
 
-
+// Kreisfunktion stellt den ablaufenden Kreis dar
 function kreis(time){
    const hr = 0;
    const min=0;

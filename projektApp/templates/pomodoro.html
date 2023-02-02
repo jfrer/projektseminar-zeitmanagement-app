@@ -1,18 +1,19 @@
 {% extends "base.html"%}
 {% block title%}Pomodoro{% endblock%}
 {% block content%}
-
 <section id="pomodoroButton">
     <div class="">
         <div class="card bg-white shadow bordercolor container-fluid w-75">
             <h3 class="margin-top1 text-center margin-bot">Pomodoro</h3>
             <div class="mb-4">
+            <!-- Selectfeld mit den Aktuellen Modulen-->
                 <form method="POST" class="px-3">
                     {{ form.hidden_tag() }}
                     <strong>{{ form.veranstaltungs_id.label(class="px-2 mb-2") }}</strong>
                     {{ form.veranstaltungs_id(class="form-select rounded-pill border-primary shadow-sm p-2") }}
                 </form>
             </div>
+            <!--Parallel zum Timer ablaufender Kreis-->
             <div class="main-container center">
                 <div class="circle-container center">
                     <div class="semicircle"></div>
@@ -29,7 +30,7 @@
             <button class="btn" onclick="" id="btn">Start</button> 
         </div>        
     </div>    
-</section>  
+</section> 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.js"></script>
 <script src={{url_for('static', filename='js/pomodoroTimer.js')}}></script>
 {% endblock %}

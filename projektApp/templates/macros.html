@@ -79,14 +79,18 @@
             <h3 class="text-center d-inline-block">{{title}}</h3>
             <button class="btn btn-close float-end" data-bs-toggle="collapse" data-bs-target="#mainMatrix"></button>
         </div>
-        {# für jede Aufgabe der Kategorie #}
-        {% for todo in todolist %}
-        <div class="card-body">
-            <a class="btn btn-light rounded-pill shadow-sm w-100" href={{url_for('views.todo_bearbeiten', todoid=todo.id)}}>
-                <b>{{(veranstaltungen | selectattr("id", "equalto", todo.veranstaltungs_id) | first ).veranstaltungsname}}:</b> {{ todo.bezeichnung }}
-            </a>
-        </div>
-        {% endfor %}
+        {% if todolist%}
+            {# für jede Aufgabe der Kategorie #}
+            {% for todo in todolist %}
+            <div class="card-body">
+                <a class="btn btn-light rounded-pill shadow-sm w-100" href={{url_for('views.todo_bearbeiten', todoid=todo.id)}}>
+                    <b>{{(veranstaltungen | selectattr("id", "equalto", todo.veranstaltungs_id) | first ).veranstaltungsname}}:</b> {{ todo.bezeichnung }}
+                </a>
+            </div>
+            {% endfor %}
+        {% else %}
+            <em class="p-3">Du hast für die Kategorie {{title}} keine Todos. Neue Todos kannst du über die Todo-Seite anlegen.</em>
+        {% endif %}
     </div>
 </div>
 {% endmacro %}

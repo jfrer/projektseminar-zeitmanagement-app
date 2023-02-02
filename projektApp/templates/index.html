@@ -75,42 +75,54 @@
                         <div class="carousel-item active">
                             <div class="row">
                                 <div class="mt-2 col-auto p-1">
-                                    {% for termin in termine_heute %}
-                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                        <div class="vertical-line-darkblue ps-2">
-                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                    {% if termine_heute %}
+                                        {% for termin in termine_heute %}
+                                        <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                            <div class="vertical-line-darkblue ps-2">
+                                                <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                                <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                            </div>
                                         </div>
-                                    </div>
-                                    {% endfor %}
+                                        {% endfor %}
+                                    {% else %}
+                                        <em class="p-3">Du hast heute keine Termine.</em>
+                                    {% endif %}
                                 </div>
                             </div> 
                         </div>
                         <div class="carousel-item">
                             <div class="row">
                                 <div class="my-2 col-auto p-1">
-                                    {% for termin in termine_morgen %}
-                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                        <div class="vertical-line-darkblue ps-2">
-                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                    {% if termine_morgen %}
+                                        {% for termin in termine_morgen %}
+                                        <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                            <div class="vertical-line-darkblue ps-2">
+                                                <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                                <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                            </div>
                                         </div>
-                                    </div>
-                                    {% endfor %}
+                                        {% endfor %}
+                                    {% else %}
+                                        <em class="p-3">Du hast morgen keine Termine.</em>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
                         <div class="carousel-item">
                             <div class="row">
                                 <div class="mt-2 col-auto p-1">
-                                    {% for termin in termine_uebermorgen %}
-                                    <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
-                                        <div class="vertical-line-darkblue ps-2">
-                                            <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
-                                            <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                    {% if termine_uebermorgen %}
+                                        {% for termin in termine_uebermorgen %}
+                                        <div class="rounded-pill ps-3 pe-5 bg-uni-lightblue mb-3 py-1 shadow-sm">
+                                            <div class="vertical-line-darkblue ps-2">
+                                                <h5 class="m-0 p-0">{{ (veranstaltungen | selectattr("id", "equalto", termin.veranstaltungs_id) | first).veranstaltungsname }}: {{ termin.typ | termin_typ }}</h5>
+                                                <small class="text-muted m-0 p-0">{{ termin.von_Uhrzeit | time_format }}-{{ termin.bis_Uhrzeit | time_format }} Uhr</small>
+                                            </div>
                                         </div>
-                                    </div>
-                                    {% endfor %}
+                                        {% endfor %}
+                                    {% else %}
+                                        <em class="p-3">Du hast übermorgen keine Termine.</em>
+                                    {% endif %}
                                 </div>
                             </div>
                         </div>
