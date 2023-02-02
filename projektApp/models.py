@@ -5,7 +5,7 @@ from flask_login import UserMixin
 class Veranstaltung(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     veranstaltungsname = db.Column(db.String(128))
-    gelernte_Zeit = db.Column(db.Integer, default=0)
+    gelernte_Zeit = db.Column(db.Integer, default=0) #in Minuten
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     termine = db.relationship('Termin', cascade="all, delete-orphan") #Termin kann nicht losgelöst von Veranstaltung existieren
     todos = db.relationship('ToDo', cascade="all, delete-orphan") #ToDos auch nicht
