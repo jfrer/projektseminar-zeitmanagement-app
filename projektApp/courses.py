@@ -17,7 +17,6 @@ def module():
 def modul_hinzufuegen():
     form = ModulForm()
     if request.method == 'POST':
-        #db.session.rollback() #Wird benötigt damit Datenbankverbindung wieder geöffnet wird. Noch nicht herausgefunden warum Datenbankverbindung vorher noch in Benutzung
         if form.validate():
             veranstaltung = Veranstaltung(veranstaltungsname=form.veranstaltungsname.data, user_id=current_user.id)
             #existiert bereits eine Veranstaltung unter diesem Namen für diesen User? Nur hinzufügen, wenn nicht
@@ -44,6 +43,7 @@ def modul_bearbeiten(veranstaltungsid):
         abort(404)
     form = ModulForm()
     if request.method == 'GET':
+        #Modulnamen vorausfüllen
         form.veranstaltungsname.data = veranstaltung.veranstaltungsname
     if request.method == 'POST':
         if form.validate():
@@ -106,6 +106,7 @@ def termin_bearbeiten(terminid):
         abort(404)
     form = TerminForm()
     if request.method == 'GET':
+        #Bearbeitungsseite wird mit Daten des Termins vorausgefüllt
         form.datum.data = termin.datum
         form.von_Uhrzeit.data = termin.von_Uhrzeit
         form.bis_Uhrzeit.data = termin.bis_Uhrzeit

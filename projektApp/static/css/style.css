@@ -48,56 +48,6 @@ body{
   height: 70vh;
   overflow-y: scroll;
 }
-/*Login css ---------------------------------------------------*/
-/*.willkommen {
-  margin: 80px 50px;
-  font-size: 22px;
-  color: white;
-  border: none;
-}
-
-.picture {
-  width: 130px;
-  height: auto;
-}
-
-.login-h2 {
-  font-size: 30px;
-
-}
-
-.login-h3 {
-  font-size: 30px;
-  margin: 15px;
-}
-
-.login {
-  margin: 15px;
-  display: flex;
-    flex-direction: column;
-    justify-content: space-evenly;
-    align-items: center;
-}
-
-.login-button {
-  background-color: #005F9B;
-  color: white;
-  margin: 30px;
-  border-radius: 7px;
-  border: none;
-  padding: 5px 8px;
-}
-
-.form {
-  display: flex;
-  flex-direction: column;
-}
-
-.login-input {
-  border: 2px solid #50a5d2;
-  margin-top: 20px;
-  border-radius: 7px;
-}*/
 
 /* Pomodoro css ------------------------------------------------ */
 *{

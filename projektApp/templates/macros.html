@@ -107,6 +107,7 @@
         {% elif days_from_now == 1 %}Du hast morgen eine {{ veranstaltungsname }} Prüfung.
         {% elif days_from_now == 0 %}Du hast heute um {{ pruef_termin.von_Uhrzeit | time_format }} Uhr eine {{ veranstaltungsname }} Prüfung.
         {% endif %}
+        {# Erinnerungscounter nur für die erste Erinnerung im eingeklappten Zustand #}
         {% if is_first %}
          <span class="position-absolute translate-middle badge rounded-pill bg-danger p-2 reminder-badge-top">
             {{ number_of_reminders }}<span class="visually-hidden">Erinnerungen</span>
@@ -124,11 +125,13 @@
         {{ veranstaltungsname }}: {{ todo.bezeichnung }}
         <div class="text-muted">
              {% if todo.deadline %}
+             {# farbliche Unterscheidung in Abhängigkeit der Restzeit in Tagen #}
              <small {% if todo.deadline.date() | days_from_today <0 %}class="text-danger"{%elif todo.deadline.date() | days_from_today <= 2 %}class="text-warning"{% endif %}>
                 <img src={{url_for('static', filename='img/icons8-stoppuhr-24.png')}} style="transform: scale(0.8);"> zu erledigen bis: {{ todo.deadline.date() | date_format }} {{ todo.deadline.time() | time_format }}
             </small>
             {% endif %}
         </div>
+        {# Erinnerungscounter nur für die erste Erinnerung im eingeklappten Zustand #}
         {% if is_first %}
          <span class="position-absolute translate-middle badge rounded-pill bg-danger p-2 reminder-badge-top">
             {{ number_of_reminders }}<span class="visually-hidden">Erinnerungen</span>

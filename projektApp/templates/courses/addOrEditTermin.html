@@ -5,6 +5,7 @@
 <div class="card m-4 rounded-4 bg-uni-lightblue shadow">
     <div class="card-body p-4">
         
+        {# Nur für Bearbeitungsmodus: Löschen-Button mit Modal um sicherzugehen, dass Löschen nicht versehentlich geschieht#}
         {% if terminid %}
             <button type="button" class="btn btn-danger float-end" data-bs-toggle="modal" data-bs-target="#deleteModal"><img src={{url_for('static', filename="img/icons8-müll-24.png")}} alt=""></button>
             <div class="modal fade" tabindex="-1" id="deleteModal">

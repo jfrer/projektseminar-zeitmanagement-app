@@ -13,7 +13,7 @@ def login():
         email = request.form.get('email')
         passwort = request.form.get('passwort')
 
-        user = db.session.execute(db.select(User).filter_by(email = email)).scalar() #User.query.filter_by(email = email).first()
+        user = db.session.execute(db.select(User).filter_by(email = email)).scalar()
         if user:
             if check_password_hash(user.passwort, str(passwort)):
                flash('Erfolgreich', category= 'erfolgreich')
@@ -38,7 +38,7 @@ def signup():
         passwort = request.form.get('passwort')
         passwort2 = request.form.get('passwort2')
 
-        user = db.session.execute(db.select(User).filter_by(email = email)).scalar()#User.query.filter_by(email = email).first()
+        user = db.session.execute(db.select(User).filter_by(email = email)).scalar()
         if user:
             flash('Email existiert schon', category='passwort')
 

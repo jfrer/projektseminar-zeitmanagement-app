@@ -4,7 +4,7 @@
 {% block content %}
 <div class="card m-4 rounded-4 bg-uni-lightblue shadow">
     <div class="card-body p-4">
-
+        {# Löschen Button mit Modal um Modul nicht versehentlich zu löschen#}
         <button type="button" class="btn btn-danger float-end" data-bs-toggle="modal" data-bs-target="#deleteModal"><img src={{url_for('static', filename="img/icons8-müll-24.png")}} alt=""></button>
         <div class="modal fade" tabindex="-1" id="deleteModal">
             <div class="modal-dialog modal-dialog-centered">

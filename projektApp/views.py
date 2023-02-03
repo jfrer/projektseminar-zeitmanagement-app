@@ -98,7 +98,6 @@ def kalender(jahr, monat):
 def toDo():
     form = ToDoForm()
     veranstaltungen = current_user.veranstaltungen
-    #veranstaltungen = list(db.session.execute(db.select(Veranstaltung)).scalars()) #Ansonsten nicht mehrfach verwendbar
     if veranstaltungen is not None:
         form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
     todos = [todo for veranstaltung in veranstaltungen for todo in veranstaltung.todos] #flat list aller todos
@@ -123,9 +122,11 @@ def todo_bearbeiten(todoid):
         abort(404)
     form = ToDoForm()
     veranstaltungen = current_user.veranstaltungen
+    #choices für SelectFeld setzen
     if veranstaltungen is not None:
         form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
     if request.method == 'GET':
+        #Bearbeitungsseite mit Daten des Todos vorausfüllen
         form.veranstaltungs_id.data = todo.veranstaltungs_id
         form.wichtigkeit.data = todo.wichtigkeit
         form.dringlichkeit.data = todo.dringlichkeit
@@ -162,7 +163,7 @@ def pomodoro():
     if veranstaltungen is not None:
         form.veranstaltungs_id.choices = [(veranstaltung.id, veranstaltung.veranstaltungsname) for veranstaltung in veranstaltungen]
     if request.method== 'POST':
-        id=request.form["id"]   
+        id=request.form["id"] #Bennung wie in pomodoroTimer.js
         zeit=request.form["zeit"] 
         veranstaltung= db.get_or_404(Veranstaltung,id)
         veranstaltung.gelernte_Zeit +=int(zeit)

@@ -26,3 +26,7 @@ Nach der Deaktivierung des Virtual Enviroments kann diese wieder auf den Default
 ### 3. Starten der Applikation
 
 `run.py` starten: `.venv\Scripts\python.exe run.py`
+
+## Quellen für Icons:
+
+Alle Icons mit "icons8" im Namen sind von https://icons8.de/
